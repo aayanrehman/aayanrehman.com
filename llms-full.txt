@@ -4,7 +4,7 @@
 
 Canonical site: https://aayanrehman.com
 Short version: https://aayanrehman.com/llms.txt
-Last updated: 2026-11-10
+Last updated: 2026-11-27
 
 ## Identity
 
@@ -20,6 +20,7 @@ Last updated: 2026-11-10
 - Company: https://www.waterfallgrowth.com
 - Founders page: https://www.waterfallgrowth.com/founders
 - Co-founder: Johnny Lu, https://johnnylu.si
+- Petitionly (founder): https://petitionly.co
 - Book a call: https://www.waterfallgrowth.com/book
 - Contact form: https://aayanrehman.com/#contact
 
@@ -55,6 +56,11 @@ Systems a business owns instead of rents: a CRM shaped around how the team sells
 https://www.waterfallgrowth.com
 
 Co-founded with Johnny Lu. Waterfall Growth builds agentic AI growth systems and paid acquisition for professional service firms. Paid ads fill a live seminar, open house or webinar, and AI agents confirm, remind and follow up so attendees book a consult. Aayan runs strategy, ads and the funnel; Johnny builds the AI systems.
+
+### Petitionly: Founder
+https://petitionly.co
+
+Petitionly builds O-1, EB-1A and NIW immigration firms their own AI client evidence portal, live in about 2 weeks. It is a done-for-you build: each firm gets a portal under its own brand with Pebble, an AI case agent that checks every client upload against the legal criterion, drafts chasers that staff approve, and builds the filing packet. Petitionly is a Waterfall Growth product.
 
 ### Creator: building AI in public (current)
 LinkedIn: https://www.linkedin.com/in/aayanurrehman (2,600+ followers). YouTube: https://www.youtube.com/@aayanrehmanai
