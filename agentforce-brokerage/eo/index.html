@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make AI insurable | Agentforce for insurance brokers</title>
+<meta name="description" content="Brokers are not held back mainly by what agents can do. They are held back by the fear that one wrong limit, date or coverage line in a client document bec"><meta name="author" content="Aayan Rehman">
+<link rel="canonical" href="https://aayanrehman.com/agentforce-brokerage/eo/">
+<meta property="og:title" content="Make AI insurable | Agentforce for insurance brokers"><meta property="og:description" content="Brokers are not held back mainly by what agents can do. They are held back by the fear that one wrong limit, date or coverage line in a client document bec">
+<meta property="og:image" content="https://aayanrehman.com/og.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/agentforce-brokerage/style.css">
+</head><body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="me" href="/">Aayan Rehman</a>
+<a class="tab" href="/agentforce-brokerage/">Overview</a>
+<a class="tab" href="/agentforce-brokerage/acquisition/">Acquisition day one</a>
+<a class="tab on" href="/agentforce-brokerage/eo/">Make AI insurable</a>
+<a class="tab" href="/agentforce-brokerage/renewals/">The renewal desk</a>
+</div></nav>
+<main class="wrap">
+<header class="phead"><div><p class="kicker">Play 2, the unlock</p><h1>Make AI insurable</h1><p class="lede">Every client document the agent drafts is checked against the policy of record by code, approved by a licensed person and logged, so the broker's E&O carrier can give credit for it.</p></div></header>
+<section class="demo-slot" aria-label="Interactive demo"><style>
+.eo-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--soft)}
+.eo-col{padding:18px;min-width:0}
+.eo-col + .eo-col{border-left:1px solid var(--line)}
+.eo h3{font:600 13.5px var(--sans);color:var(--muted);margin:0 0 10px}
+.art{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.art .hd{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.art .tt{font:500 20px/1.25 var(--serif);margin:0 0 6px}
+.chk{width:100%;border-collapse:collapse;font-size:13.5px}
+.chk th{text-align:left;font-weight:600;font-size:12px;color:var(--muted);padding:6px 6px;border-bottom:1px solid var(--line)}
+.chk td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.chk tr{transition:background .3s}
+.chk tr.pass td:last-child{color:var(--teal);font-weight:600}
+.chk tr.fail{background:var(--red-soft)}
+.chk tr.fail td:last-child{color:var(--red);font-weight:700}
+.chk tr.warn{background:var(--amber-soft)}
+.chk tr.warn td:last-child{color:var(--amber-ink);font-weight:700}
+.chk tr.fixed{background:var(--teal-soft)}
+.chk tr.fixed td:last-child{color:var(--teal);font-weight:700}
+.chk td.code{font:12px ui-monospace,Menlo,monospace;white-space:nowrap}
+.gate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.gate.block{border-color:#e6b5a9;background:#fbeeea}
+.gate.ok{border-color:#bfe1de;background:var(--teal-soft)}
+.gate .msg{flex:1;min-width:200px}
+.score{font:400 30px var(--serif);font-variant-numeric:tabular-nums}
+.log{font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--ink);color:#d9e4e2;border-radius:12px;padding:12px 14px;height:118px;overflow:auto;margin-top:12px}
+.log div{opacity:0;animation:fadein .3s forwards}
+@keyframes fadein{to{opacity:1}}
+.log .h{color:#9fd8d3}
+.sl{display:grid;grid-template-columns:1fr 92px;gap:2px 12px;align-items:center;font-size:13px;margin-bottom:6px}
+.sl label{color:var(--ink)}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--teal)}
+.bars{margin-top:10px}
+.br{display:grid;grid-template-columns:120px 1fr 86px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.br .t{height:14px;border-radius:5px;background:var(--chrome);position:relative;overflow:hidden}
+.br .t i{position:absolute;top:0;bottom:0;left:0;border-radius:5px;transition:width .45s var(--ease)}
+.br b{text-align:right;font-variant-numeric:tabular-nums}
+.net{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.net b{font:400 30px var(--serif);font-variant-numeric:tabular-nums}
+.idx{display:flex;align-items:baseline;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.idx b{font:400 30px var(--serif)}
+.idx span{font-size:13px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+details.more{margin-top:12px;font-size:13px}
+details.more summary{cursor:pointer;color:var(--teal);font-weight:600}
+.eo .foot{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.eo .status{flex:1;min-width:220px;font-size:14px;color:var(--muted)}.eo .status b{color:var(--ink)}
+@media (max-width:900px){.eo-body{grid-template-columns:1fr}.eo-col + .eo-col{border-left:0;border-top:1px solid var(--line)}.br{grid-template-columns:96px 1fr 76px}}
+</style>
+
+<div class="win eo" id="eo">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div>
+    <div class="title"><b>E&amp;O evidence pack</b>: every client document checked, approved and logged</div>
+    <div class="live" id="eLive"><i></i><span id="eLiveT">Ready</span></div></div>
+  <div class="eo-body">
+    <div class="eo-col">
+      <h3>1. One client document, checked against the policy of record</h3>
+      <div class="art">
+        <div class="hd"><span>Drafted by the agent</span><span>Renewal summary, to client</span></div>
+        <p class="tt">Cedar Mechanical, Inc.: your 2027 renewal</p>
+        <table class="chk"><thead><tr><th>Field in the draft</th><th>Draft says</th><th>AMS says</th><th>Check</th></tr></thead><tbody id="eRows"></tbody></table>
+      </div>
+      <div class="gate" id="eGate"><div class="msg" id="eGateMsg">Waiting for the draft.</div><div class="score" id="eScore">0%</div></div>
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+        <button class="b-amber" id="eFix" disabled>Correct to the AMS value</button>
+        <button class="b-main" id="eApprove" disabled>Approve and send</button>
+      </div>
+      <div class="log" id="eLog" aria-label="Evidence log"></div>
+    </div>
+    <div class="eo-col">
+      <h3>2. The broker's economics, with honest inputs</h3>
+      <div id="sliders"></div>
+      <div class="bars" id="eBars"></div>
+      <div class="net"><span>Net value per year</span><b id="eNet">$0</b></div>
+      <p class="note">The E&amp;O premium credit is the smallest term. It is the carrier's stamp of approval, not the payback. Time saved is.</p>
+      <div class="idx"><b id="eIdx">0%</b><span>Monthly evidence index sent to the carrier: share checked × share approved by a person × (1 − unresolved exceptions)</span></div>
+      <details class="more"><summary>Change the month's evidence inputs</summary><div id="sliders2" style="margin-top:10px"></div></details>
+    </div>
+  </div>
+  <div class="foot"><div class="status" id="eStatus" aria-live="polite">Starting.</div><button class="b-main" id="eReplay">Replay</button></div>
+</div>
+<svg class="cursor" id="eCur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9.5-6.6 1.3 3.9 7.4-2.8 1.5-3.9-7.5L4 18.6z" fill="#1D2B2F" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+const money = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+let token = 0;
+
+/* fictional AMS policy of record vs the agent's draft */
+const AMS = {insured: 'Cedar Mechanical, Inc.', carrier: 'Granite Mutual', gl: '$1,000,000 / $2,000,000', umbrella: '$1,000,000', eff: '2027-03-01', exp: '2028-03-01', vehicles: 9};
+const FIELDS = [
+  {k: 'insured', f: 'Named insured', hard: true},
+  {k: 'carrier', f: 'Carrier', hard: true},
+  {k: 'gl', f: 'GL limits', hard: true},
+  {k: 'umbrella', f: 'Umbrella limit', hard: true, code: 'LIMIT_MISMATCH'},
+  {k: 'eff', f: 'Effective date', hard: true},
+  {k: 'exp', f: 'Expiration date', hard: true},
+  {k: 'vehicles', f: 'Vehicles scheduled', hard: false, code: 'UNSCHEDULED_ITEM'},
+];
+let draft;
+const reset = () => { draft = {...AMS, umbrella: '$5,000,000', vehicles: 11}; };
+
+function check(k) {
+  if (k === 'vehicles') return draft.vehicles === AMS.vehicles ? 'pass' : 'warn';
+  return draft[k] === AMS[k] ? 'pass' : 'fail';
+}
+const label = (fl, r) => r === 'pass' ? 'Match' : r === 'fixed' ? 'Corrected' : fl.code;
+function row(fl, r) {
+  const shown = fl.k === 'vehicles' ? `${draft.vehicles} (client list)` : draft[fl.k];
+  const ams = fl.k === 'vehicles' ? `${AMS.vehicles} on auto schedule` : AMS[fl.k];
+  return `<tr class="${r}" id="er-${fl.k}"><td>${fl.f}</td><td>${shown}</td><td>${ams}</td><td class="code">${label(fl, r)}</td></tr>`;
+}
+const logLine = (t, h) => { const d = document.createElement('div'); if (h) d.className = 'h'; d.textContent = t; $('eLog').append(d); $('eLog').scrollTop = 1e6; };
+const ts = n => `2026-12-04 10:${String(14 + n).padStart(2, '0')}`;
+
+function gate() {
+  const res = FIELDS.map(fl => ({fl, r: document.getElementById('er-' + fl.k)?.className || check(fl.k)}));
+  const hardFails = res.filter(x => x.fl.hard && x.r === 'fail').length;
+  const matched = res.filter(x => x.r === 'pass' || x.r === 'fixed').length;
+  const score = matched / res.length;
+  $('eScore').textContent = Math.round(score * 100) + '%';
+  const g = $('eGate');
+  if (hardFails) { g.className = 'gate block'; $('eGateMsg').innerHTML = `<b>Send blocked.</b> ${hardFails} hard fail on a limit. A person must correct it or override with a written reason.`; }
+  else { g.className = 'gate ok'; $('eGateMsg').innerHTML = `<b>Ready for approval.</b> ${res.some(x => x.r === 'warn') ? 'One advisory flag stays visible to the approver.' : 'All fields match.'}`; }
+  return hardFails;
+}
+
+/* ---- economics: the play's formula, live ---- */
+const IN = [
+  ['prem', 'Agents\' E&O premium per year', 10000, 2000, 40000, 500, money],
+  ['credit', 'Carrier credit for the control', 5, 0, 20, 1, v => v + '%'],
+  ['docs', 'Client documents per month', 1500, 200, 5000, 100, v => v.toLocaleString()],
+  ['mins', 'Minutes saved per document', 10, 0, 30, 1, v => v + ' min'],
+  ['rate', 'Loaded cost per hour', 50, 25, 120, 5, money],
+  ['claims', 'E&O claims avoided per year', .33, 0, 2, .01, v => v.toFixed(2)],
+  ['claimCost', 'Deductible plus defense per claim', 50000, 10000, 150000, 5000, money],
+  ['actions', 'Agent actions per document', 5, 1, 20, 1, v => v],
+];
+const IN2 = [['checked', 'Share of documents checked', 92, 0, 100, 1, v => v + '%'], ['approved', 'Share approved by a person', 100, 0, 100, 1, v => v + '%'], ['unres', 'Unresolved exceptions', 12, 0, 200, 1, v => v]];
+const V = {};
+function sliders(list, el) {
+  $(el).innerHTML = list.map(([k, l, d, mn, mx, st]) => `<div class="sl"><label for="s-${k}">${l}</label><output id="o-${k}"></output><input type="range" id="s-${k}" min="${mn}" max="${mx}" step="${st}" value="${d}"></div>`).join('');
+  list.forEach(([k, , d, , , , fmt]) => { V[k] = d; const i = $('s-' + k); const o = $('o-' + k); o.textContent = fmt(d); i.addEventListener('input', () => { V[k] = +i.value; o.textContent = fmt(V[k]); econ(); }); });
+}
+function econ() {
+  const credit = V.prem * V.credit / 100;
+  const time = V.docs * V.mins / 60 * V.rate * 12;
+  const claims = V.claims * V.claimCost;
+  const cost = V.docs * V.actions * 0.10 * 12;
+  const rows = [['Premium credit', credit, 'var(--teal)'], ['Time saved', time, 'var(--teal)'], ['Claims avoided', claims, 'var(--teal)'], ['Agent actions', -cost, 'var(--red)']];
+  const max = Math.max(...rows.map(r => Math.abs(r[1])), 1);
+  $('eBars').innerHTML = rows.map(([l, v, c]) => `<div class="br"><span>${l}</span><div class="t"><i style="width:${Math.abs(v) / max * 100}%;background:${c}"></i></div><b>${money(v)}</b></div>`).join('');
+  $('eNet').textContent = money(credit + time + claims - cost);
+  const idx = (V.checked / 100) * (V.approved / 100) * (1 - Math.min(1, V.unres / Math.max(1, V.docs * V.checked / 100)));
+  $('eIdx').textContent = (idx * 100).toFixed(1) + '%';
+}
+
+/* ---- autoplay ---- */
+const cur = $('eCur');
+async function clickWith(el, my) {
+  const r = el.getBoundingClientRect();
+  if (innerWidth < 900 || r.bottom < 0 || r.top > innerHeight) { await sleep(700); el.click(); return; }
+  cur.style.transform = `translate(${innerWidth * .4}px,${innerHeight * .85}px)`; cur.classList.add('show'); await sleep(50);
+  cur.style.transform = `translate(${r.left + r.width * .5}px,${r.top + r.height * .55}px)`; await sleep(950);
+  if (my === token) el.click(); await sleep(350); cur.classList.remove('show');
+}
+async function run() {
+  const my = ++token, alive = () => my === token;
+  reset(); $('eRows').innerHTML = ''; $('eLog').innerHTML = ''; $('eFix').disabled = true; $('eApprove').disabled = true;
+  $('eGate').className = 'gate'; $('eGateMsg').textContent = 'Checking the draft.'; $('eScore').textContent = '0%';
+  $('eLive').classList.add('on'); $('eLiveT').textContent = 'Checking';
+  logLine(`${ts(0)}  agent.draft      renewal_summary  Cedar Mechanical`, true);
+  for (const fl of FIELDS) {
+    if (!alive()) return;
+    const r = check(fl.k);
+    $('eRows').insertAdjacentHTML('beforeend', row(fl, r));
+    logLine(`${ts(0)}  verify.${fl.k.padEnd(9)} ${r === 'pass' ? 'PASS' : r === 'fail' ? 'FAIL ' + fl.code : 'FLAG ' + fl.code}`);
+    $('eStatus').innerHTML = `<b>Checking ${fl.f.toLowerCase()}</b> against the policy of record, with code, not a second model.`;
+    await sleep(r === 'pass' ? 420 : 900);
+  }
+  gate(); $('eFix').disabled = false;
+  $('eStatus').innerHTML = '<b>Blocked before it reached the client.</b> The draft promised a $5,000,000 umbrella; the policy is $1,000,000. That is the largest E&O claim pattern carriers name.';
+  await sleep(2200); if (!alive()) return;
+  await clickWith($('eFix'), my); if (!alive()) return;
+  await sleep(1400); if (!alive()) return;
+  await clickWith($('eApprove'), my);
+  $('eLive').classList.remove('on'); $('eLiveT').textContent = 'Logged';
+}
+$('eFix').addEventListener('click', () => {
+  draft.umbrella = AMS.umbrella;
+  const tr = $('er-umbrella'); tr.outerHTML = row(FIELDS[3], 'fixed');
+  logLine(`${ts(1)}  human.correct    umbrella  $5,000,000 → $1,000,000  by J. Rivera (licensed CSR)`);
+  $('eFix').disabled = true; $('eApprove').disabled = gate() > 0;
+  $('eStatus').innerHTML = '<b>Corrected by a licensed person.</b> The vehicle flag stays visible so the producer can ask the client about the two extra vans.';
+});
+$('eApprove').addEventListener('click', () => {
+  $('eApprove').disabled = true;
+  logLine(`${ts(2)}  human.approve    J. Rivera  checks 6/7 pass, 1 advisory acknowledged`);
+  logLine(`${ts(2)}  send             sha256 9f3c…a41e  retained 10 years`, true);
+  V.unres = Math.max(0, V.unres - 1); const o = $('o-unres'); if (o) { $('s-unres').value = V.unres; o.textContent = V.unres; } econ();
+  $('eStatus').innerHTML = '<b>Approved, sent and logged.</b> This line is what goes into the monthly evidence pack for the broker\'s E&amp;O carrier.';
+});
+sliders(IN, 'sliders'); sliders(IN2, 'sliders2'); econ();
+$('eReplay').addEventListener('click', run);
+const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(run, 500); } }, {threshold: .01, rootMargin: '0px 0px -25% 0px'});
+io.observe($('eo'));
+})();
+</script>
+</section>
+<div class="doc-grid">
+<aside class="toc"><p>On this page</p><ol><li><a href="#thesis">Thesis</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#tool-stack">Tool stack</a></li><li><a href="#what-production-needs">What production needs</a></li><li><a href="#30-60-90-day-plan">30/60/90-day plan</a></li><li><a href="#success-metrics">Success metrics</a></li><li><a href="#porters-five-forces">Porter&#39;s Five Forces</a></li><li><a href="#business-case-sizing">Business case sizing</a></li><li><a href="#top-5-risks-and-mitigations">Top 5 risks and mitigations</a></li><li><a href="#three-live-computations-for-the-demo">Three live computations for the demo</a></li><li><a href="#sources">Sources</a></li></ol></aside>
+<article class="prose"><h1>Play 2: Make AI insurable</h1>
+<p><em>Prepared Dec 4, 2026. Numbers in [brackets] point to Sources (section 12). &quot;Proposed&quot; and &quot;assumption&quot; mark my own numbers. UNVERIFIED marks claims I could not confirm on a page I opened.</em></p>
+<h2 id="thesis">Thesis</h2>
+<p>Brokers are not held back mainly by what agents can do. They are held back by the fear that one wrong limit, date or coverage line in a client document becomes an errors and omissions (E&amp;O) claim. Salesforce can turn the controls it already sells into evidence a broker&#39;s E&amp;O carrier can underwrite against, so that a governed Agentforce workflow becomes the thing that earns the broker a credit, not a new exposure.</p>
+<p><strong>Why it is non-obvious to the FS team:</strong> the Trust Layer is sold today as data protection: zero retention, masking, toxicity filtering [3]. A broker&#39;s E&amp;O exposure comes from accuracy: was the right coverage procured, and was it described correctly [5][6][7]. None of the Trust Layer features named on the trust page checks a quoted limit against the policy of record [3]. The missing piece is deterministic checks against agency management system (AMS) data. The buyer it unlocks is someone Salesforce does not call on today: the broker&#39;s E&amp;O carrier.</p>
+<h2 id="evidence">Evidence</h2>
+<ul>
+<li><strong>The adoption gap is a governance gap.</strong> Liberty Mutual&#39;s 2026 study (about 1,149 respondents) found 65% of agents used AI for work, but only 14% said their agency had put an AI tool in place, 22% trust AI with client data and 18% have a well-defined AI policy. The Big I Agents Council for Technology (ACT) found 55% of agencies have no written AI policy and 8% have AI built into daily workflows. The same article&#39;s checklist asks: &quot;Which outputs need a human check before they reach a client, for errors and omissions purposes?&quot; [1]</li>
+<li><strong>Market size.</strong> The 2026 Agency Universe Study counts about 37,000 independent P&amp;C agencies, and agency-level AI use rose from 15% (2024) to 46% (2026) [2].</li>
+<li><strong>What E&amp;O claims come from.</strong> Big I Professional Liability says failure to procure, or to give sufficient coverage, is the No. 1 driver of E&amp;O losses and administrative errors are No. 3. Swiss Re says the largest claims come from commercial property losses with inadequate limits or unscheduled buildings, and from umbrella claims with unscheduled vehicles [5]. Utica lists certificate-of-insurance errors (wrong limits, missing additional insureds) and failure to give accurate advice among its six common causes [6]. <strong>I found no current public source that gives a percentage share for each cause.</strong> The carriers rank causes but do not publish shares. Treat any &quot;X% of claims&quot; figure as UNVERIFIED.</li>
+<li><strong>Carriers already pay for process controls.</strong> The Big I / Swiss Re Corporate Solutions program offers up to 20% in risk-management credits for two policy terms. One 5% option is &quot;use an approved commercial and personal lines coverage checklist&quot; [8]. The program flyer also lists up to 20% annually for loss-free experience and a five-year 10% credit for a voluntary E&amp;O audit [9]. <strong>This is the strongest support for the play:</strong> a carrier credit for a documented control already exists. An AI coverage check is a new kind of checklist.</li>
+<li><strong>AI outputs are already insurable risks.</strong> Munich Re has written aiSure since 2018 for losses from AI performance errors, including hallucinations, and it sells to both AI vendors and the companies that deploy AI [10]. Chaucer and Armilla (Lloyd&#39;s-backed) launched Vanguard AI in February 2026, which pairs cyber/tech E&amp;O with standalone AI liability at aggregate limits of $25M or more [11].</li>
+<li><strong>The other direction is also real, and it weakens the thesis.</strong> ISO&#39;s generative-AI exclusions for commercial general liability took effect Jan 1, 2026, and Berkley introduced an &quot;absolute&quot; AI exclusion for D&amp;O, E&amp;O and fiduciary products [12]. I found no public evidence of an agents&#39; E&amp;O carrier excluding AI or giving credit for AI controls. Either move is possible.</li>
+<li><strong>Regulation reaches distribution only through the insurer.</strong> The NAIC Model Bulletin (adopted Dec 4, 2023) is addressed to &quot;All Insurers,&quot; but its scope covers the lifecycle &quot;including … marketing, sales and distribution&quot; and holds insurers accountable for third parties [13]. As of Nov 13, 2026, 30 jurisdictions have adopted it (28 states plus D.C. and Puerto Rico). California, Colorado and New York have their own insurance AI rules [14].</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Component</th>
+<th>Input</th>
+<th>Output</th>
+<th>Human touchpoint</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Drafting agent</strong> (Agentforce)</td>
+<td>Request (&quot;renewal summary for Acme&quot;), FSC policy records, AMS policy data</td>
+<td>Draft client artifact: proposal, renewal summary, COI cover letter, coverage email</td>
+<td>None yet</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Fact extractor</strong></td>
+<td>The draft</td>
+<td>Structured claims: limit, deductible, premium, effective/expiration dates, carrier, named insured, additional insureds, forms</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Deterministic verifier</strong> (Apex/Flow, no LLM)</td>
+<td>Extracted claims plus the AMS policy of record</td>
+<td>Pass/fail for each field, with a reason code (LIMIT_MISMATCH, DATE_GAP, CARRIER_MISMATCH, UMBRELLA_UNDERLYING_GAP, MISSING_AI)</td>
+<td>None. A hard fail blocks the send</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Coverage-gap rules</strong></td>
+<td>Client exposures (locations, vehicles, buildings) against scheduled items</td>
+<td>Flags for unscheduled items. These target Swiss Re&#39;s largest-claim patterns [5]</td>
+<td>None</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Approval step</strong> (Flow approval)</td>
+<td>Draft, check results, flags</td>
+<td>Approve, edit or reject, by a licensed producer or CSR named in the record</td>
+<td><strong>Required.</strong> The approver sees each failed check and must clear it with a reason</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Evidence log</strong></td>
+<td>Agent session trace, check results, approver ID and timestamp, a hash of the final sent artifact</td>
+<td>A record that cannot be edited, kept for the retention period</td>
+<td>None</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Monthly E&amp;O evidence report</strong></td>
+<td>Aggregated logs</td>
+<td>Artifacts sent, % checked, % approved by a human, catch rate, overrides with reasons, unresolved exceptions</td>
+<td>Agency principal signs it</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Carrier review</strong></td>
+<td>The report, plus audit access on request</td>
+<td>Credit decision under the carrier&#39;s existing risk-management framework</td>
+<td>Carrier underwriter</td>
+</tr>
+</tbody></table>
+<p>The design rule: <strong>the LLM drafts and a non-LLM checker verifies.</strong> Carriers will not credit &quot;the model is good.&quot; They might credit &quot;every number was checked against the policy of record and a licensed person approved it.&quot;</p>
+<h2 id="tool-stack">Tool stack</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does here</th>
+<th>Status and source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agentforce Financial Services for Insurance Brokerages / FSC for Insurance Brokerages</strong></td>
+<td>Policy data model (limits, coverages, deductibles), renewals, Broker of Record tracking; Agentforce drafts responses</td>
+<td>[15][16]</td>
+</tr>
+<tr>
+<td><strong>Agentforce Builder / Prompt Builder</strong></td>
+<td>Builds the drafting agent and prompt templates; included in Foundations at $0</td>
+<td>[17]. Testing Center, used for regression tests on the checks: not verified this session</td>
+</tr>
+<tr>
+<td><strong>Einstein Trust Layer</strong></td>
+<td>Zero data retention, PII masking, toxicity detection, grounding with permissions [3]</td>
+<td>Does not check accuracy. That gap is why steps 3 and 4 exist</td>
+</tr>
+<tr>
+<td><strong>Agentforce Observability: Session Tracing Data Model</strong></td>
+<td>Logs user input, planner decisions, prompt and action flows, gateway inputs and outputs, errors and final output for each turn [18]</td>
+<td>Stored in Data 360. The export API (OTel, beta, 72-hour window) is described in a search excerpt of the developer docs; the page returned 403 to me: UNVERIFIED</td>
+</tr>
+<tr>
+<td><strong>Generative AI Audit &amp; Feedback data</strong></td>
+<td>Token, model and feedback capture used by the trace export</td>
+<td>Search excerpt only: UNVERIFIED</td>
+</tr>
+<tr>
+<td><strong>Field Audit Trail (Shield)</strong></td>
+<td>Keeps field-history changes on the policy and approval records for up to 10 years</td>
+<td>Search excerpt of the Salesforce docs; the page returned 403: UNVERIFIED. Requires a Shield or Field Audit Trail license</td>
+</tr>
+<tr>
+<td><strong>Shield Event Monitoring</strong></td>
+<td>User and API activity logs</td>
+<td>I did not confirm that it logs Agentforce actions: UNVERIFIED</td>
+</tr>
+<tr>
+<td><strong>Data 360 (formerly Data Cloud)</strong></td>
+<td>Stores the traces and joins AMS data; storage and queries use Data 360 credits</td>
+<td>[18]</td>
+</tr>
+<tr>
+<td><strong>Flow approvals / Flow Orchestration</strong></td>
+<td>Human approval in step 5; Orchestration became a standard Flow type in 2026 [19]</td>
+<td>[19]</td>
+</tr>
+<tr>
+<td><strong>Slack</strong></td>
+<td>Approval notifications and exception escalation to the principal</td>
+<td>Listed as a supporting product for brokerages [16]</td>
+</tr>
+<tr>
+<td><strong>Applied Epic</strong> (Applied Dev Center)</td>
+<td>Policy of record for the checks</td>
+<td>OAuth; production use needs Applied approval plus an agency-side license (aggregator source, UNVERIFIED) [20]</td>
+</tr>
+<tr>
+<td><strong>Vertafore (AMS360 / Sagitta)</strong></td>
+<td>Same role for Vertafore shops</td>
+<td>Not verified this session</td>
+</tr>
+<tr>
+<td><strong>E&amp;O carrier reporting</strong></td>
+<td>A monthly PDF/CSV pack. No carrier intake API exists that I know of</td>
+<td>Proposed</td>
+</tr>
+</tbody></table>
+<h2 id="what-production-needs">What production needs</h2>
+<ul>
+<li><strong>Liability.</strong> Salesforce&#39;s Agentforce notice says generative AI output &quot;may be unpredictable&quot; and that the &quot;Customer assumes all responsibility for such output, including ensuring its accuracy&quot; [21]. The broker carries the E&amp;O exposure, not Salesforce or the model provider (Anthropic, OpenAI and Google models are listed). I found no Salesforce indemnity for AI output accuracy: UNVERIFIED. This is why the evidence pack matters: it is the broker&#39;s defense file.</li>
+<li><strong>Carrier actuarial evidence.</strong> Credits today rest on judgment about a control, not on modeled loss data (the checklist credit [8]). Before crediting AI, a carrier will likely want (assumption): catch-rate data from a pilot, a base rate of human error on the same artifact types, override logs, and a claims look-back after 12–24 months. The pilot must produce the first two.</li>
+<li><strong>Data retention.</strong> E&amp;O claims can surface years after the error. Retention policy should run at least the longest state record-keeping rule plus the claims tail (assumption: 7–10 years; verify by state). The 72-hour trace export window (UNVERIFIED) means traces must be copied to durable storage every day.</li>
+<li><strong>Regulation.</strong> The NAIC bulletin binds insurers, not producers, but carriers will push its third-party diligence terms down to the agencies that sell for them [13]. It applies in 30 jurisdictions [14]. Colorado repealed its 2024 AI Act and replaced it with SB 26-189 (signed May 14, 2026, effective Jan 1, 2027). Insurers covered by the state&#39;s insurance AI statute are deemed compliant, and an xAI lawsuit could delay enforcement [22][23]. The EU AI Act matters only for EU operations; a provisional deal moves high-risk obligations to Dec 2, 2027 at the latest [24].</li>
+<li><strong>Security.</strong> Trust Layer masking covers prompts, but the evidence pack holds client personal data and must go to the carrier on a permissioned, minimized basis (counts and exceptions, not full documents).</li>
+<li><strong>Pricing.</strong> Flex Credits cost $500 per 100k; an Agentforce action costs 20 credits (about $0.10). The Agentforce User License is $5/user/month, the Industries add-on $175/user/month, and Max Edition starts at $550/user/month [17]. The brokerage package includes 60,000 Brokerage Credits, with add-ons at $10,000 per 1,000 [15].</li>
+</ul>
+<h2 id="30-60-90-day-plan">30/60/90-day plan</h2>
+<table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Work</th>
+<th>Owner</th>
+<th>Exit criteria</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Days 0–30</td>
+<td>Sign one mid-size FSC brokerage customer on Epic or AMS360, plus one E&amp;O carrier risk-management team (target: Swiss Re / Big I program, because a credit framework already exists [8]; Utica as the alternate, 10,000+ agents insured [25]). Pick 2 artifact types: renewal summaries and certificate cover letters. Agree on a written definition of &quot;approved control.&quot;</td>
+<td>FS Product Strategy (lead), FS Alliances, broker principal</td>
+<td>Signed pilot letter from the carrier saying what evidence it would review; AMS read access live</td>
+</tr>
+<tr>
+<td>Days 31–60</td>
+<td>Build steps 1–7. Seed 200 historical artifacts with known errors to measure catch rate. Run in shadow mode: humans work as today, and the agent and checks run alongside.</td>
+<td>FS PM + a solution engineer; broker CSR lead</td>
+<td>Proposed: catch rate of 95% or more on seeded errors; false-flag rate of 10% or less</td>
+</tr>
+<tr>
+<td>Days 61–90</td>
+<td>Live with approval gating. Send the first two monthly reports to the carrier.</td>
+<td>Broker principal; carrier underwriter</td>
+<td>Carrier gives a written opinion: credit, &quot;keep sending,&quot; or no. A no is a valid result and ends the pilot</td>
+</tr>
+</tbody></table>
+<h2 id="success-metrics">Success metrics</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Metric</th>
+<th>How measured</th>
+<th>Proposed target</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Leading</td>
+<td>Share of client artifacts passing through the checks</td>
+<td>Trace count ÷ AMS document count</td>
+<td>80% or more by day 90</td>
+</tr>
+<tr>
+<td>Leading</td>
+<td>Seeded-error catch rate</td>
+<td>Test set</td>
+<td>95% or more</td>
+</tr>
+<tr>
+<td>Leading</td>
+<td>Override rate with a written reason</td>
+<td>Approval logs</td>
+<td>Every override has a reason; overall 15% or less</td>
+</tr>
+<tr>
+<td>Leading</td>
+<td>Producer minutes per artifact</td>
+<td>Time stamps, before and after</td>
+<td>30% lower</td>
+</tr>
+<tr>
+<td>Lagging</td>
+<td>Carrier credit granted</td>
+<td>Renewal terms</td>
+<td>Any credit (even 5%) in pilot year 1</td>
+</tr>
+<tr>
+<td>Lagging</td>
+<td>E&amp;O notices or incidents on covered artifact types</td>
+<td>Carrier and broker incident log</td>
+<td>Lower than the broker&#39;s 3-year baseline (24-month read)</td>
+</tr>
+<tr>
+<td>Lagging</td>
+<td>Agentforce attach in FS brokerage deals that cite the evidence pack</td>
+<td>CRM opportunity tags</td>
+<td>Proposed: 10 deals in the first year after GA</td>
+</tr>
+</tbody></table>
+<h2 id="porters-five-forces">Porter&#39;s Five Forces (the trust layer for AI in insurance distribution)</h2><div class="forces"><div class="force m"><b>Rivalry</b><div class="meter"><i></i><i></i><i></i></div><span>Medium</span></div><div class="force h"><b>Threat of new entrants</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div><div class="force h"><b>Threat of substitutes</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div><div class="force m"><b>Buyer power</b><div class="meter"><i></i><i></i><i></i></div><span>Medium</span></div><div class="force h"><b>Supplier power</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div></div>
+<p><strong>Rivalry: Medium.</strong> AMS vendors (Applied, Vertafore) own the policy of record and can add AI checks inside their own products. AI-governance tools and the insurers&#39; own AI programs compete for the same &quot;governed AI&quot; budget. No one I found sells an E&amp;O-carrier-linked evidence pack, so direct rivalry is low, while rivalry for the budget is moderate.</p>
+<p><strong>Threat of new entrants: High.</strong> AI assurance firms already sit between AI and insurance. Armilla underwrites AI performance and liability [11] and Munich Re backs AI guarantees [10]. A startup that pairs an assurance score with an agents&#39; E&amp;O program could form fast. Salesforce&#39;s edge is that the data, the workflow and the logs are already in one place.</p>
+<p><strong>Threat of substitutes: High.</strong> Manual review and banning client-facing AI are cheap and are what most agencies do now (55% have no written policy) [1]. A credit of a few hundred dollars (section 9) does not beat &quot;just don&#39;t use AI&quot; on economics alone. The real substitute-killer is producer time saved.</p>
+<p><strong>Buyer power: Medium.</strong> There are many small agencies (37,000 [2]), but the brokerages that buy FSC are larger and negotiate. Clusters and networks give small agencies collective leverage.</p>
+<p><strong>Supplier power (E&amp;O carriers as gatekeepers): High.</strong> A few programs dominate agents&#39; E&amp;O (the Big I / Swiss Re program and Utica are the two I verified [9][25]). They decide whether any credit exists, and they can as easily choose to exclude AI, as Berkley did on other E&amp;O lines [12]. The play only works with a carrier&#39;s cooperation.</p>
+<h2 id="business-case-sizing">Business case sizing (all assumptions)</h2>
+<p><strong>A. Value to the broker of a credit alone (small):</strong></p>
+<ul>
+<li>Assumption: the average agents&#39; E&amp;O premium for an FSC-scale brokerage is $10,000/yr. The public figure of $781/yr [26] is a small-business average and probably understates this.</li>
+<li>Assumption: a 5% credit, the same as the checklist credit [8].</li>
+<li>$10,000 × 5% = <strong>$500/yr per broker.</strong></li>
+<li>Pool if every one of the 37,000 agencies earned it: 37,000 × $10,000 × 5% = <strong>$18.5M/yr.</strong> That is the total value of credits to all agencies, not revenue to Salesforce.</li>
+</ul>
+<p><strong>B. Cost of running it (assumption):</strong> 1,500 artifacts/month × 5 actions × $0.10 = <strong>$750/month, or $9,000/yr</strong> in Flex Credits [17]. <strong>The credit alone does not pay for the workflow.</strong> The case has to rest on producer time and claim avoidance:</p>
+<ul>
+<li>Time: 1,500 artifacts × 10 minutes saved = 250 hrs/month × $50/hr (assumption) = $12,500/month.</li>
+<li>Claim avoidance: assume one avoided E&amp;O claim every 3 years at a $50,000 deductible plus defense cost (assumption) = about $16,700/yr.</li>
+</ul>
+<p><strong>C. Value to Salesforce (deals unlocked):</strong> Assumption: 300 FSC brokerage opportunities per year stall on AI governance. If the evidence pack converts 5% more of them, that is 15 deals. At 100 users × $175 (Industries add-on [17]) × 12 = $210,000 ARR per deal, the result is <strong>about $3.15M in new ARR per year</strong>, before Flex Credit consumption.</p>
+<h2 id="top-5-risks-and-mitigations">Top 5 risks and mitigations</h2>
+<ol>
+<li><strong>Carriers refuse without loss data (most likely).</strong> Mitigation: ask first for a &quot;recognized control&quot; status inside the existing checklist credit [8], not a new actuarial rate. Offer 24 months of data at no cost.</li>
+<li><strong>Carriers exclude AI instead</strong> [12]. Mitigation: position the pack as evidence that lowers exposure, and bring the carrier in before exclusion language is drafted.</li>
+<li><strong>The checks give false comfort.</strong> Rules can only check what the AMS holds; if the AMS is wrong, the check passes. Mitigation: show the AMS data source on every check; flag stale records.</li>
+<li><strong>Liability shifts to Salesforce in perception.</strong> Mitigation: keep the contract language that places output responsibility on the customer [21]; describe the pack as the broker&#39;s record, not a Salesforce warranty.</li>
+<li><strong>AMS access and cost.</strong> Applied requires approval and licensing for production API use (UNVERIFIED) [20], and Data 360 credits cost money. Mitigation: a partner integration and a fixed-scope pilot SKU.</li>
+</ol>
+<h2 id="three-live-computations-for-the-demo">Three live computations for the demo</h2>
+<ol>
+<li><strong>Field-match score</strong> for one artifact: <code>matched_fields ÷ checked_fields</code>, with a hard block if any field in {limit, effective_date, carrier, named_insured} fails. Show a $1M quoted limit against a $500K AMS limit turning red.</li>
+<li><strong>Monthly evidence index</strong>: <code>checked_artifacts/total_artifacts × human_approved/checked × (1 − unresolved_exceptions/checked)</code>, shown as a percentage on the carrier report.</li>
+<li><strong>Broker ROI</strong>: <code>(premium × credit%) + (artifacts × minutes_saved/60 × hourly_cost × 12) + (avoided_claims/yr × (deductible + defense)) − (artifacts × actions × $0.10 × 12)</code>, with sliders for each input. The demo should show honestly that the credit term is the smallest one.</li>
+</ol>
+<h2 id="sources" class="sources">Sources (all opened Dec 4, 2026 unless noted)</h2>
+<ol>
+<li>Insurance Business, &quot;Agents are using AI, their agencies mostly aren&#39;t,&quot; Oct 13, 2026: <a href="https://www.insurancebusinessmag.com/us/news/technology/agents-are-using-ai--their-agencies-mostly-arent--why-593372.aspx">https://www.insurancebusinessmag.com/us/news/technology/agents-are-using-ai--their-agencies-mostly-arent--why-593372.aspx</a></li>
+<li>Big I 2026 Agency Universe Study coverage (37,000 agencies): <a href="https://www.insurancebusinessmag.com/us/news/technology/independent-agency-revenue-rose-at-three-in-four-firms-as-ai-adoption-tripled-big-i-study-finds-590958.aspx">https://www.insurancebusinessmag.com/us/news/technology/independent-agency-revenue-rose-at-three-in-four-firms-as-ai-adoption-tripled-big-i-study-finds-590958.aspx</a> (search excerpt, Sept 2026)</li>
+<li>Salesforce Trusted AI / Einstein Trust Layer: <a href="https://www.salesforce.com/artificial-intelligence/trusted-ai/">https://www.salesforce.com/artificial-intelligence/trusted-ai/</a></li>
+<li>Big I program underwriter named as Westport Insurance Corp. (a Swiss Re Corporate Solutions company) in search excerpts only, UNVERIFIED: <a href="https://www.independentagent.com/EO">https://www.independentagent.com/EO</a></li>
+<li>IA Magazine, &quot;What&#39;s Driving the Rise in E&amp;O Claims,&quot; May 1, 2025: <a href="https://www.iamagazine.com/?p=28315">https://www.iamagazine.com/?p=28315</a></li>
+<li>Utica National, &quot;6 Common Causes of Agents&#39; E&amp;O Claims&quot;: <a href="https://risk.uticanational.com/eo/loss-control-articles/6-common-causes-of-agents-eo-claims">https://risk.uticanational.com/eo/loss-control-articles/6-common-causes-of-agents-eo-claims</a></li>
+<li>Big I, &quot;Five Top Tips to Prevent the Most Frequent E&amp;O Claims,&quot; June 13, 2025: <a href="https://www.independentagent.com/vu_resource/five-top-tips-to-prevent-the-most-frequent-errors-omissions-claims-against-insurance-agencies/">https://www.independentagent.com/vu_resource/five-top-tips-to-prevent-the-most-frequent-errors-omissions-claims-against-insurance-agencies/</a></li>
+<li>Big I E&amp;O Guardian, &quot;Interested in Lowering Your Premium?&quot;: <a href="https://www.independentagent.com/eo-guardian-2/interested-in-lowering-your-premium/">https://www.independentagent.com/eo-guardian-2/interested-in-lowering-your-premium/</a></li>
+<li>IIABA / Swiss Re Corporate Solutions program flyer (Nov 2025): <a href="https://smac.iiaba.net/wp-content/uploads/sites/50/2025/05/Big-I-Marketing-Flyer-Swiss-Re-Coverages.pdf">https://smac.iiaba.net/wp-content/uploads/sites/50/2025/05/Big-I-Marketing-Flyer-Swiss-Re-Coverages.pdf</a></li>
+<li>Munich Re aiSure: <a href="https://www.munichre.com/en/solutions/for-industry-clients/insure-ai.html">https://www.munichre.com/en/solutions/for-industry-clients/insure-ai.html</a></li>
+<li>Insurance Business, Chaucer and Armilla Vanguard AI, Feb 11, 2026: <a href="https://www.insurancebusinessmag.com/reinsurance/news/breaking-news/chaucer-armilla-bet-big-on-standalone-ai-coverage-as-reinsurers-struggle-to-keep-pace-564973.aspx">https://www.insurancebusinessmag.com/reinsurance/news/breaking-news/chaucer-armilla-bet-big-on-standalone-ai-coverage-as-reinsurers-struggle-to-keep-pace-564973.aspx</a></li>
+<li>Insurance Journal, &quot;Insurer Interest in AI Coverage Exclusions Growing,&quot; Aug 17, 2026: <a href="https://www.insurancejournal.com/magazines/mag-features/2026/08/17/881424.htm">https://www.insurancejournal.com/magazines/mag-features/2026/08/17/881424.htm</a></li>
+<li>NAIC Model Bulletin text, Dec 4, 2023: <a href="https://content.naic.org/sites/default/files/2023-12-4%252520Model%252520Bulletin_Adopted_0.pdf">https://content.naic.org/sites/default/files/2023-12-4%252520Model%252520Bulletin_Adopted_0.pdf</a></li>
+<li>NAIC adoption map, status as of Nov 13, 2026: <a href="https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf">https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf</a></li>
+<li>Agentforce Financial Services for Insurance Brokerages datasheet (Brokerage Credits; search excerpt): <a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/Industry">https://www.salesforce.com/en-us/wp-content/uploads/sites/4/Industry</a> - Financial Services/Agentforce-Financial-Services-for-Insurance-Brokerages-Datasheet.pdf</li>
+<li>Salesforce insurance agency management software page: <a href="https://www.salesforce.com/financial-services/insurance-agency-management-software/">https://www.salesforce.com/financial-services/insurance-agency-management-software/</a></li>
+<li>Agentforce pricing: <a href="https://www.salesforce.com/agentforce/pricing/">https://www.salesforce.com/agentforce/pricing/</a></li>
+<li>Salesforce blog, Agentforce Observability: <a href="https://www.salesforce.com/blog/agentforce-observability/">https://www.salesforce.com/blog/agentforce-observability/</a></li>
+<li>Salesforce Admins blog, Flow Orchestration as a standard Flow type (2026; search excerpt): <a href="https://admin.salesforce.com/blog/2026/flow-orchestration-is-now-a-standard-flow-type">https://admin.salesforce.com/blog/2026/flow-orchestration-is-now-a-standard-flow-type</a></li>
+<li>apis.io, Applied Systems profile (aggregator; UNVERIFIED): <a href="https://apis.io/providers/applied-systems/">https://apis.io/providers/applied-systems/</a></li>
+<li>Salesforce, Agentforce supply chain notices (file dated Nov 2026): <a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/agentforce-supply-chain-notices-and-license-information.pdf">https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/agentforce-supply-chain-notices-and-license-information.pdf</a></li>
+<li>Chambers, AI 2026, USA–Colorado: <a href="https://chambers.com/practice-guides/guides/artificial-intelligence-2026/usa-colorado/trends-and-developments">https://chambers.com/practice-guides/guides/artificial-intelligence-2026/usa-colorado/trends-and-developments</a></li>
+<li>Seyfarth, Colorado enacts AI replacement law (search excerpt, May 2026): <a href="https://www.seyfarth.com/news-insights/colorado-enacts-artificial-intelligence-replacement-law.html">https://www.seyfarth.com/news-insights/colorado-enacts-artificial-intelligence-replacement-law.html</a></li>
+<li>Pinsent Masons, high-risk AI rules delayed under EU omnibus deal (search excerpt): <a href="https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal">https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal</a></li>
+<li>Utica National, Agents&#39; E&amp;O: <a href="https://www.uticanational.com/Insurance/e-o/e-o-home.aspx">https://www.uticanational.com/Insurance/e-o/e-o-home.aspx</a></li>
+<li>Insureon, E&amp;O cost for insurance professionals (search excerpt): <a href="https://www.insureon.com/insurance-agent-business-insurance/cost">https://www.insureon.com/insurance-agent-business-insurance/cost</a></li>
+</ol>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Concept work by Aayan Rehman with fictional sample data. Every company, client and carrier in the demos is made up. Not affiliated with or endorsed by Salesforce. Figures marked "assumption" or "proposed" are mine; everything else links to its source.</p>
+</div></footer>
+<script>addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+<script>
+const links=[...document.querySelectorAll('.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(h=>io.observe(h));
+</script>
+</body></html>

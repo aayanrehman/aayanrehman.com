@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The renewal desk | Agentforce for insurance brokers</title>
+<meta name="description" content="Retention is where brokerage economics are decided. Reagan Consulting lists account retention as one of four drivers of organic growth, and organic growth "><meta name="author" content="Aayan Rehman">
+<link rel="canonical" href="https://aayanrehman.com/agentforce-brokerage/renewals/">
+<meta property="og:title" content="The renewal desk | Agentforce for insurance brokers"><meta property="og:description" content="Retention is where brokerage economics are decided. Reagan Consulting lists account retention as one of four drivers of organic growth, and organic growth ">
+<meta property="og:image" content="https://aayanrehman.com/og.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/agentforce-brokerage/style.css">
+</head><body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="me" href="/">Aayan Rehman</a>
+<a class="tab" href="/agentforce-brokerage/">Overview</a>
+<a class="tab" href="/agentforce-brokerage/acquisition/">Acquisition day one</a>
+<a class="tab" href="/agentforce-brokerage/eo/">Make AI insurable</a>
+<a class="tab on" href="/agentforce-brokerage/renewals/">The renewal desk</a>
+</div></nav>
+<main class="wrap">
+<header class="phead"><div><p class="kicker">Play 3, for the installed base</p><h1>The renewal desk</h1><p class="lede">One desk preps every commercial renewal 120 days out, checks every figure with code, and tells account managers which accounts to remarket.</p></div></header>
+<section class="demo-slot" aria-label="Interactive demo"><style>
+.rn-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--soft)}
+.rn-col{padding:18px;min-width:0}
+.rn-col + .rn-col{border-left:1px solid var(--line)}
+.rn h3{font:600 13.5px var(--sans);color:var(--muted);margin:0 0 10px}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tl b{display:block;font:400 28px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tl span{font-size:12.5px;color:var(--muted)}
+.tl.r b{color:var(--red)}.tl.a b{color:var(--amber)}.tl.t b{color:var(--teal)}
+.book{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.book th{text-align:left;font-weight:600;font-size:12px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.book td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.book td.num,.book th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.book tr.row{cursor:pointer;transition:background .25s}
+.book tr.row:hover{background:var(--soft)}
+.book tr.row.sel{background:var(--teal-soft)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--chrome);color:var(--muted);white-space:nowrap}
+.st.q::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--teal);border-right-color:transparent;animation:spin .7s linear infinite}
+.st.ok{background:var(--teal-soft);color:var(--teal)}
+.st.rm{background:var(--amber-soft);color:var(--amber-ink)}
+.st.bl{background:var(--red-soft);color:var(--red)}
+.st.bl{animation:shake .4s}
+.split{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.split .nm{font:500 20px/1.25 var(--serif);margin:0 0 2px}
+.split .sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.wf{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.wf .t{height:16px;border-radius:5px;background:var(--chrome);position:relative;overflow:hidden}
+.wf .t i{position:absolute;top:0;bottom:0;border-radius:5px;transition:all .5s var(--ease)}
+.wf b{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13.5px;background:var(--soft);border:1px solid var(--line)}
+.verdict.rm{background:var(--amber-soft);border-color:#efd3a3}
+.verdict.bl{background:var(--red-soft);border-color:#e6b5a9}
+.verdict.ok{background:var(--teal-soft);border-color:#bfe1de}
+.chks{list-style:none;padding:0;margin:12px 0 0;font-size:13px}
+.chks li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.chks li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chks li.bad b{color:var(--red)}.chks li.good b{color:var(--teal)}
+.rn .foot{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.rn .status{flex:1;min-width:220px;font-size:14px;color:var(--muted)}.rn .status b{color:var(--ink)}
+@media (max-width:900px){.rn-body{grid-template-columns:1fr}.rn-col + .rn-col{border-left:0;border-top:1px solid var(--line)}.tally{grid-template-columns:1fr 1fr}.book .hide-s{display:none}}
+</style>
+
+<div class="win rn" id="rn">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div>
+    <div class="title"><b>Renewal desk</b>: commercial renewals entering the 120-day window this week</div>
+    <div class="live" id="rLive"><i></i><span id="rLiveT">Ready</span></div></div>
+  <div class="rn-body">
+    <div class="rn-col">
+      <div class="tally">
+        <div class="tl t"><b id="cOk">0</b><span>Ready for the AM</span></div>
+        <div class="tl a"><b id="cRm">0</b><span>Remarket: price, not growth</span></div>
+        <div class="tl r"><b id="cBl">0</b><span>Blocked by a failed check</span></div>
+        <div class="tl"><b id="cHrs">0</b><span>AM hours saved (assumes 2.5 each)</span></div>
+      </div>
+      <table class="book"><thead><tr><th>Account</th><th class="num hide-s">Expiring</th><th class="num">Renewal quote</th><th class="num hide-s">Change</th><th>Status</th></tr></thead><tbody id="rRows"></tbody></table>
+    </div>
+    <div class="rn-col">
+      <h3>Why the price moved: rate or exposure</h3>
+      <div class="split" id="rSplit"><p class="sub">Select an account.</p></div>
+    </div>
+  </div>
+  <div class="foot"><div class="status" id="rStatus" aria-live="polite">Starting.</div><a class="btn b-ghost" href="/agentforce-brokerage/renewal-brief/">See one full brief</a><button class="b-main" id="rReplay">Replay</button></div>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const pct = n => (n >= 0 ? '+' : '−') + Math.abs(n * 100).toFixed(1) + '%';
+let token = 0, sel = null;
+
+// Fictional book. pe/pr = expiring/renewal premium, ee/er = exposure (payroll or revenue, $),
+// stated = total the drafted brief states, rate/split/stmt = commission rate, producer split, statement amount.
+const BOOK = [
+  {n: 'Harbor Line Mechanical', pe: 197300, pr: 214900, ee: 21.5e6, er: 24.9e6, stated: 196300, rate: .12, split: .5, stmt: 12894},
+  {n: 'Bluestem Logistics', pe: 244000, pr: 281100, ee: 14.0e6, er: 14.2e6, rate: .10, split: .5, stmt: 14055},
+  {n: 'Copperfield Dental Group', pe: 38600, pr: 39900, ee: 4.2e6, er: 4.5e6, rate: .15, split: .4, stmt: 2394},
+  {n: 'Tidewater Cold Storage', pe: 129500, pr: 151800, ee: 6.0e6, er: 7.3e6, rate: .11, split: .5, stmt: 8349},
+  {n: 'Oakhurst Property Mgmt', pe: 96300, pr: 108400, ee: 2.1e6, er: 2.1e6, rate: .12, split: .5, stmt: 6504},
+  {n: 'Ridgeway Precast', pe: 157800, pr: 162200, ee: 11.4e6, er: 12.3e6, rate: .10, split: .45, stmt: 6900},
+  {n: 'Sable Creek Brewing', pe: 52400, pr: 55100, ee: 3.3e6, er: 3.6e6, rate: .14, split: .5, stmt: 3857},
+  {n: 'Lantern Home Health', pe: 88900, pr: 99700, ee: 5.8e6, er: 5.9e6, rate: .12, split: .5, stmt: 5982},
+];
+// The three checks from the play, computed live
+const prem = a => a.pr / a.pe - 1;
+const expo = a => a.er / a.ee - 1;
+const rateCh = a => (a.pr / a.er) / (a.pe / a.ee) - 1;
+const totalOk = a => a.stated === undefined || Math.abs(a.pe - a.stated) <= .01;
+const expected = a => a.pr * a.rate * a.split;
+const variance = a => a.stmt - expected(a);
+const varFlag = a => Math.abs(variance(a)) > Math.max(25, .01 * expected(a));
+const REMARKET = .05; // proposed: remarket when the pure rate increase is above 5%
+const status = a => !totalOk(a) ? 'bl' : rateCh(a) > REMARKET ? 'rm' : 'ok';
+const LABEL = {ok: 'Ready', rm: 'Remarket', bl: 'Blocked', q: 'Checking'};
+
+function show(a) {
+  sel = a;
+  document.querySelectorAll('#rRows tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.n === a.n));
+  const parts = [['Premium change', prem(a)], ['From exposure', expo(a)], ['From rate', rateCh(a)]];
+  const mx = Math.max(...parts.map(p => Math.abs(p[1])), .05);
+  const s = status(a);
+  const v = variance(a);
+  $('rSplit').innerHTML = `<p class="nm">${a.n}</p><p class="sub">${money(a.pe)} expiring → ${money(a.pr)} renewal quote</p>` +
+    parts.map(([l, x], i) => `<div class="wf"><span>${l}</span><div class="t"><i style="left:${x < 0 ? 50 - Math.abs(x) / mx * 50 : 50}%;width:${Math.abs(x) / mx * 50}%;background:${i === 2 && x > REMARKET ? 'var(--amber)' : 'var(--teal)'}"></i><i style="left:50%;width:1px;background:var(--line-2)"></i></div><b>${pct(x)}</b></div>`).join('') +
+    `<div class="verdict ${s}">${s === 'bl' ? `<b>Blocked.</b> The drafted brief says this year's premium is ${money(a.stated)}; the four policies in the AMS add to ${money(a.pe)}. The account manager never sees a wrong total.` :
+      s === 'rm' ? `<b>Remarket.</b> Exposure grew ${pct(expo(a))} but the price rose ${pct(prem(a))}. The rate itself is up ${pct(rateCh(a))}, above the ${REMARKET * 100}% line, so shop it.` :
+      `<b>Renew as is.</b> Most of the increase is the client's own growth (${pct(expo(a))} exposure); the rate moved ${pct(rateCh(a))}.`}</div>` +
+    `<ul class="chks"><li class="${totalOk(a) ? 'good' : 'bad'}"><span>Line premiums add to the stated total</span><b>${totalOk(a) ? 'Pass' : 'Off by ' + money(Math.abs(a.pe - a.stated))}</b></li>` +
+    `<li class="${varFlag(a) ? 'bad' : 'good'}"><span>Commission statement vs ${money(a.pr)} × ${a.rate * 100}% × ${a.split * 100}% split</span><b>${varFlag(a) ? (v < 0 ? 'Short ' : 'Over ') + money(Math.abs(v)) : 'Pass'}</b></li></ul>`;
+}
+
+async function run() {
+  const my = ++token, alive = () => my === token;
+  $('rRows').innerHTML = BOOK.map(a => `<tr class="row" data-n="${a.n}"><td><b>${a.n}</b></td><td class="num hide-s">${money(a.pe)}</td><td class="num">${money(a.pr)}</td><td class="num hide-s" data-c>…</td><td><span class="st">Queued</span></td></tr>`).join('');
+  document.querySelectorAll('#rRows tr').forEach(tr => tr.addEventListener('click', () => { if (tr.dataset.done) show(BOOK.find(a => a.n === tr.dataset.n)); }));
+  ['cOk', 'cRm', 'cBl', 'cHrs'].forEach(id => $(id).textContent = '0');
+  $('rSplit').innerHTML = '<p class="sub">Each account gets the same three checks, written as code.</p>';
+  $('rLive').classList.add('on'); $('rLiveT').textContent = 'Prepping';
+  const c = {ok: 0, rm: 0, bl: 0};
+  const rows = [...document.querySelectorAll('#rRows tr')];
+  for (const [i, a] of BOOK.entries()) {
+    if (!alive()) return;
+    const tr = rows[i], st = tr.querySelector('.st');
+    st.className = 'st q'; st.textContent = 'Checking';
+    $('rStatus').innerHTML = `<b>${a.n}</b>: pulling the AMS record, the carrier quote and last year's commission statement.`;
+    await sleep(650); if (!alive()) return;
+    const s = status(a); c[s]++;
+    st.className = 'st ' + s; st.textContent = LABEL[s];
+    tr.querySelector('[data-c]').textContent = pct(prem(a)); tr.dataset.done = 1;
+    $('cOk').textContent = c.ok; $('cRm').textContent = c.rm; $('cBl').textContent = c.bl;
+    $('cHrs').textContent = (i + 1) * 2.5; // proposed: 2.5 hours saved per renewal (play section 9)
+    if (s !== 'ok') { show(a); await sleep(1500); }
+  }
+  if (!alive()) return;
+  show(BOOK[0]);
+  $('rStatus').innerHTML = `<b>${BOOK.length} renewals prepped.</b> ${c.rm} to remarket, ${c.bl} blocked before anyone saw a wrong number. Click any account.`;
+  $('rLive').classList.remove('on'); $('rLiveT').textContent = 'Done';
+}
+$('rReplay').addEventListener('click', run);
+const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(run, 500); } }, {threshold: .01, rootMargin: '0px 0px -25% 0px'});
+io.observe($('rn'));
+})();
+</script>
+</section>
+<div class="doc-grid">
+<aside class="toc"><p>On this page</p><ol><li><a href="#thesis">Thesis</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#tool-stack">Tool stack</a></li><li><a href="#what-production-needs">What production needs</a></li><li><a href="#30-60-90-day-pilot">30/60/90-day pilot</a></li><li><a href="#success-metrics">Success metrics</a></li><li><a href="#porters-five-forces">Porter&#39;s Five Forces</a></li><li><a href="#business-case">Business case</a></li><li><a href="#top-5-risks-and-mitigations">Top 5 risks and mitigations</a></li><li><a href="#three-live-computations-for-the-demo">Three live computations for the demo</a></li><li><a href="#sources">Sources</a></li></ol></aside>
+<article class="prose"><h1>Play 3: The renewal desk</h1>
+<p><em>Prepared Dec 4, 2026. Every source was opened on Dec 4, 2026 unless marked otherwise. &quot;Proposed&quot; and &quot;assumption&quot; mark numbers I set, not facts.</em></p>
+<h2 id="thesis">Thesis</h2>
+<p>Retention is where brokerage economics are decided. Reagan Consulting lists account retention as one of four drivers of organic growth, and organic growth has dropped from 11.2% to 7.1% as rates cool. So Agentforce should enter through a renewal desk: it works the whole book from T-120 days, drafts briefs, remarket calls and client outreach, checks every figure against the AMS with code, and waits for a named person to approve.</p>
+<p><strong>Why the FS team may not see this yet:</strong> the obvious entry points are front-office ones: new-business submissions, the producer&#39;s day, or &quot;Run My Day&quot;. But the renewal book is predictable and already sits in the AMS, so a renewal desk can show a dollar ROI within one renewal cycle. Agentforce Financial Services for Insurance Brokerages already ships most of the data model it needs (Policy Lifecycle Manager, Broker of Record Tracker, Expected Revenue Tracker). The pressure point is this: Zywave already sells a &quot;90-day renewal window&quot; agent, and Applied and Vertafore are building renewal tooling into the AMS. If Salesforce doesn&#39;t claim the renewal workflow at the CRM layer in 2027, the AMS vendors will.</p>
+<h2 id="evidence">Evidence</h2>
+<ul>
+<li><strong>Growth now depends on keeping accounts, because rates no longer do the work.</strong> Reagan&#39;s survey shows average agency organic growth falling from 11.2% (Q2 2023) to 7.1% (Q4 2025). Reagan names four drivers: new business, account retention, P&amp;C rate and GDP (<a href="https://www.insurancejournal.com/magazines/mag-features/2026/05/18/869973.htm">Insurance Journal, May 18, 2026</a>). In the 2026 Best Practices Study update, organic growth for Best Practices agencies fell to 6.2–10.2% (from 8.7–11.3%) and slowed in 6 of 7 revenue bands. Pro forma EBITDA ran 23.2–30.7% (<a href="https://www.independentagent.com/news/big-i-and-reagan-consulting-release-2026-best-practices-study-update/">Big &quot;I&quot;, Aug 12, 2026</a>).</li>
+<li><strong>The market is soft, so clients will shop at renewal.</strong> The Council&#39;s Q3 2026 survey shows average commercial premiums down 1.3% (Q2: −2.0%): property −6.2%, D&amp;O −4.1%, workers&#39; comp −3.6%, commercial auto +6.7% (<a href="https://www.insurancejournal.com/news/national/2026/11/18/892982.htm">Insurance Journal, Nov 18, 2026</a>). Marsh puts the US composite at −1% and property at −10% for Q3 (<a href="https://riskandinsurance.com/commercial-pc-insurance-rates-fall-for-ninth-straight-quarter-as-property-softens-further/">Risk &amp; Insurance, Oct 23, 2026</a>). The Ivans Index for small commercial still shows positive renewal rate changes, though smaller ones (GL 4.12%, property 5.65%, BOP 5.61%, WC −1.17%) (<a href="https://riskandinsurance.com/commercial-insurance-renewal-rates-cooled-across-most-lines-in-q3-2026-ivans/">Risk &amp; Insurance, Oct 30, 2026</a>). The point for the product: rate moves split by line and account size, so remarket decisions have to be made per account, not by rule of thumb. MarketScout Q3 2026: UNVERIFIED (I could not find it).</li>
+<li><strong>Retention averages about 84% and is hard to move.</strong> Liberty Mutual&#39;s 2026 Independent Agency Growth Study (~1,200 principals and staff) puts average agency retention &quot;around 84%&quot;. Only 18% of agencies improved retention by 5 points or more in the past year (<a href="https://www.iamagazine.com/news/retention-success-happens-beyond-renewal-says-liberty-mutual-study/">IA Magazine, Jul 15, 2026</a>). In the same study, agents who use AI report saving an average of 4 hours a week, and weekly AI use rose from 18% to 41% (<a href="https://www.iamagazine.com/news/agents-using-ai-save-4-hours-a-week-says-liberty-mutual-study/">IA Magazine, Aug 20, 2026</a>).</li>
+<li><strong>Renewal work starts earlier than most systems assume.</strong> Trucordia has moved &quot;much of its sales and renewal activity&quot; to &quot;between 120 and 150 days before expiry&quot; (<a href="https://www.insurancebusinessmag.com/us/news/breaking-news/the-30day-renewal-is-dead--why-brokers-are-starting-earlier-than-ever-589195.aspx">Insurance Business, Sep 9, 2026</a>). This supports triage at T-120. Willis and Aon timelines are UNVERIFIED (search snippets only, not in the article I opened).</li>
+<li><strong>Salesforce&#39;s roadmap already points here.</strong> Salesforce previewed &quot;an agentic brokerage experience that uses Meeting Concierge and Run My Day&quot; to &quot;automate more of submissions and renewals&quot;, plus &quot;an automated, end-to-end approach to submissions and renewals&quot; (<a href="https://zennify.com/articles/four-insurance-teams-on-closing-the-gap-between-quote-and-bind">Zennify, Sep 29, 2026</a>).</li>
+<li><strong>Competitors are in market with renewal agents.</strong> Zywave&#39;s Advisor Agent &quot;flags each account as it enters the 90-day renewal window&quot;, builds &quot;a structured renewal brief&quot;, and scores accounts on churn risk, coverage-gap severity and revenue impact (<a href="https://www.zywave.com/ai/advisor-agent/">Zywave</a>). Applied&#39;s Epic Conductor is a native AI layer in Applied Epic that claims to bring &quot;remarketing time down from days to minutes&quot; (<a href="https://www.insurancebusinessmag.com/us/news/technology/applied-systems-builds-ai-directly-into-epic-to-automate-agency-workflows-591593.aspx">Insurance Business, Sep 29, 2026</a>). Vertafore&#39;s Agentic Servicer agents cover &quot;renewal preparation&quot; (<a href="https://coverager.com/vertafore-unveils-agentic-agency-vision-to-accelerate-distribution-velocity-for-independent-agencies/">Coverager</a>).</li>
+<li><strong>Checks need to be code, not a second model.</strong> In this pack&#39;s working demo, a Claude Haiku run produced a renewal brief with a total premium of $196,300. The line items summed to $197,300, a $1,000 error, and a deterministic sum check caught it. One case proves nothing about error rates, but it shows that money figures should be checked by code against the system of record.</li>
+</ul>
+<h2 id="how-it-works">How it works (book-level flow)</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Agent / component</th>
+<th>Inputs (read)</th>
+<th>Outputs (written)</th>
+<th>Human gate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T-120 triage</td>
+<td><strong>Renewal Triage agent</strong> (scheduled Flow invokes the agent nightly)</td>
+<td>InsurancePolicy (expiration, premium, carrier), PolicyCoverage, Claim, BOR Tracker, Expected Revenue, last-term rate change</td>
+<td>Renewal record + priority score (revenue × risk); Action Plan from template</td>
+<td>AM accepts or reassigns the queue each week</td>
+</tr>
+<tr>
+<td>Prep brief</td>
+<td><strong>Renewal Brief agent</strong> (Prompt Builder template grounded on policy, claims and Data 360 loss runs)</td>
+<td>Same plus emails and meeting notes (Data 360)</td>
+<td>Draft brief: expiring vs proposed coverages, exposure changes, losses, open items</td>
+<td>None yet: goes to verification</td>
+</tr>
+<tr>
+<td>Coverage-gap flags</td>
+<td>Brief agent sub-action</td>
+<td>PolicyCoverage limits/deductibles vs exposure data on the account</td>
+<td>Gap list with citation to the field</td>
+<td>AM confirms each gap</td>
+</tr>
+<tr>
+<td>Remarket decision</td>
+<td><strong>Remarket Advisor agent</strong></td>
+<td>Rate change history, carrier appetite notes, loss ratio, client tenure</td>
+<td>Recommendation: renew as-is / negotiate / remarket, with reasons</td>
+<td><strong>Producer decides</strong> (approval step in Flow)</td>
+</tr>
+<tr>
+<td>Client outreach draft</td>
+<td><strong>Outreach agent</strong></td>
+<td>Brief, decision, contact preferences</td>
+<td>Email/Slack draft, meeting request</td>
+<td><strong>AM edits and sends.</strong> Never auto-sent</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td><strong>Deterministic checker</strong> (Apex/Flow, not an LLM)</td>
+<td>Draft brief + AMS values via MuleSoft</td>
+<td>Pass/fail per figure: premium totals, limits, dates, named insured, carrier</td>
+<td>Any fail blocks the brief and shows the diff</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Flow approval</td>
+<td>Verified brief</td>
+<td>Approved version locked, audit log</td>
+<td><strong>AM signs off</strong></td>
+</tr>
+<tr>
+<td>Producer meeting</td>
+<td>Meeting Concierge (roadmap per Zennify)</td>
+<td>Approved brief</td>
+<td>Meeting notes, task list</td>
+<td>Producer</td>
+</tr>
+<tr>
+<td>Bind</td>
+<td>Policy Lifecycle Manager renewal (same or different carrier)</td>
+<td>Bound quote from carrier/AMS</td>
+<td>New InsurancePolicy version</td>
+<td>AM confirms the AMS shows the same figures</td>
+</tr>
+<tr>
+<td>Commission check</td>
+<td><strong>Commission Reconciler</strong> (Direct-Bill Commission Processor + Expected Revenue Tracker)</td>
+<td>Carrier statement (IVANS download in the AMS)</td>
+<td>Variance record per policy</td>
+<td>Accounting clears variances over tolerance</td>
+</tr>
+</tbody></table>
+<p>Design rule: agents write drafts and flags only. Numbers come from the AMS, and anything a client sees has a named person who approved it.</p>
+<h2 id="tool-stack">Tool stack</h2>
+<table>
+<thead>
+<tr>
+<th>Tool (current name)</th>
+<th>Job here</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agentforce Financial Services for Insurance Brokerages</strong></td>
+<td>Product branding for the brokerage solution; includes Policy Lifecycle Manager, BOR Tracker, Action Plans, Discovery Framework, Claim Tracker</td>
+<td><a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/Industry%20-%20Financial%20Services/Agentforce-Financial-Services-for-Insurance-Brokerages-Datasheet.pdf">Datasheet</a></td>
+</tr>
+<tr>
+<td><strong>Policy Lifecycle Manager</strong></td>
+<td>Renewal &quot;with the same or a different carrier&quot;; P&amp;C version tracks coverages, limits, deductibles, versions</td>
+<td><a href="https://www.salesforce.com/financial-services/insurance-brokerage-management-software/">Product page</a></td>
+</tr>
+<tr>
+<td><strong>Expected Revenue Tracker / Direct-Bill Commission Processor / Producer Split Manager</strong></td>
+<td>Expected vs actual commission; matches statements to policies, applies splits for initial and renewal terms</td>
+<td>Same</td>
+</tr>
+<tr>
+<td><strong>Agentforce Builder</strong> (in Agentforce Studio) + <strong>Agent Script</strong></td>
+<td>Build the four agents; Agent Script mixes &quot;deterministic rules with agentic reasoning&quot;, included with Agentforce</td>
+<td><a href="https://www.salesforce.com/agentforce/script/">Agent Script</a></td>
+</tr>
+<tr>
+<td><strong>Prompt Builder</strong></td>
+<td>Brief and outreach templates, called as agent actions</td>
+<td><a href="https://www.salesforce.com/blog/agentforce-prompt-builder/">Salesforce blog</a></td>
+</tr>
+<tr>
+<td><strong>Data 360</strong> (renamed from Data Cloud, Oct 2025)</td>
+<td>Grounding on unstructured loss runs, emails, notes</td>
+<td><a href="https://www.salesforceben.com/salesforce-data-cloud-renamed-to-data-360-as-part-of-agentforce-360/">SalesforceBen, Oct 13, 2025</a></td>
+</tr>
+<tr>
+<td><strong>MuleSoft</strong></td>
+<td>AMS read/verify connector. No named Applied/Vertafore connector found: UNVERIFIED</td>
+<td><a href="https://www.salesforce.com/ap/news/press-releases/2026/09/11/salesforce-introduces-the-trusted-enterprise-ai-harness/">Press release, Sep 11, 2026</a></td>
+</tr>
+<tr>
+<td><strong>Flow</strong></td>
+<td>Nightly T-120 scheduler, approvals, deterministic checks</td>
+<td>Platform standard</td>
+</tr>
+<tr>
+<td><strong>Slack</strong></td>
+<td>AM queue and producer approvals</td>
+<td>Press release above</td>
+</tr>
+<tr>
+<td><strong>Tableau</strong></td>
+<td>Retention and rate-outcome dashboards</td>
+<td>Press release above</td>
+</tr>
+<tr>
+<td><strong>Einstein Trust Layer</strong></td>
+<td>Masking and audit of LLM calls. Not named in the Sep 2026 release; current naming UNVERIFIED</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Models</strong></td>
+<td>BYOLLM via Bedrock, Azure OpenAI, OpenAI or Vertex AI; Anthropic models via Bedrock. UNVERIFIED: the developer docs returned 403, so this comes from a search snippet only</td>
+<td><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/supported-models.html">Dev docs</a></td>
+</tr>
+<tr>
+<td><strong>Applied Epic SDK</strong></td>
+<td>Read policy/coverage data for verification</td>
+<td><a href="https://help.appliedsystems.com/Help/EpicSDK/2021.2/html/c25eae46-22d0-4ec2-af62-803609e9e1b3.htm">Applied SDK docs</a> (2021 version)</td>
+</tr>
+<tr>
+<td><strong>Vertafore AMS360 + IVANS Download</strong></td>
+<td>Carrier policy and transaction data arrive by nightly pickup. Unmatched transactions &quot;need manual customer and policy assignment&quot;</td>
+<td><a href="https://help.vertafore.com/AMS360/content/contextsensitive/download-integration/dlivans_download.htm">Vertafore Help</a></td>
+</tr>
+</tbody></table>
+<h2 id="what-production-needs">What production needs</h2>
+<ul>
+<li><strong>Integration:</strong> The AMS remains the system of record. Read-only sync of policy, coverage and transaction data into FSC, refreshed nightly to match the IVANS pickup. Verification queries the AMS at approval time, not a cached copy.</li>
+<li><strong>Data quality:</strong> Unmatched IVANS transactions, non-IVANS carriers and stale exposure data are the main failure modes. Proposed gate: no brief is generated if the AMS policy is missing expiration, premium or carrier.</li>
+<li><strong>Security:</strong> Field-level masking of PII and loss details before LLM calls. Client-specific permission sets, and a log of every prompt and output per renewal.</li>
+<li><strong>Regulation:</strong> The NAIC Model Bulletin (adopted Dec 2023) sets expectations for <em>insurers</em> (a written AIS program, documentation, third-party oversight) (<a href="https://content.naic.org/article/naic-members-approve-model-bulletin-use-ai-insurers">NAIC</a>). It does not name producers. Brokers are affected indirectly through carrier contracts and any state rules. Adoption count as of Dec 2026: UNVERIFIED (the NAIC tracker PDF was unreadable).</li>
+<li><strong>E&amp;O:</strong> Coverage-gap flags carry the most liability. If a missed gap is the agent&#39;s error, the broker still owns it. So flags are advisory, the AM confirms each one, and the brief records &quot;reviewed by&quot; on every gap.</li>
+<li><strong>Pricing:</strong> Flex Credits are $500 per 100k credits, and a standard action costs 20 credits, so $0.10 per action. The Industries add-on is $175/user/month (<a href="https://www.salesforce.com/agentforce/pricing/">Agentforce pricing</a>). Brokerage credits cost $10,000 per 1,000 (<a href="https://www.salesforce.com/financial-services/pricing/insurance-brokerage-pricing/">FSC brokerage pricing</a>).<ul>
+<li><em>Per-renewal estimate (assumption):</em> ~12 agent actions (triage 1, brief 4, remarket 2, outreach 2, verify calls 2, commission 1) × $0.10 = <strong>$1.20</strong>. Doubling for re-runs gives <strong>$2.40</strong>. Data 360 credits are excluded.</li>
+<li>On 5,000 renewals a year that is ~$12K. The alternative, 25 AMs on the per-user add-on, is 25 × $175 × 12 = $52.5K.</li>
+</ul>
+</li>
+<li><strong>Change management:</strong> AMs will reject briefs that are wrong even once. Launch in &quot;shadow&quot; mode first (the brief is generated, the AM does the work as usual, and the two are compared) before the brief replaces manual prep.</li>
+</ul>
+<h2 id="30-60-90-day-pilot">30/60/90-day pilot (one office, commercial lines)</h2>
+<table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Work</th>
+<th>Owner</th>
+<th>Exit criteria (proposed)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Days 1–30</td>
+<td>AMS read connector; data audit of 90-day expirations; triage + brief in shadow mode on 50 renewals</td>
+<td>Salesforce SI + agency ops lead</td>
+<td>≥95% of pilot policies have complete AMS fields; verification catches 100% of seeded errors</td>
+</tr>
+<tr>
+<td>Days 31–60</td>
+<td>Live briefs on all renewals at T-120 for 2–3 AMs; remarket advisor; outreach drafts</td>
+<td>Office AM lead + producer sponsor</td>
+<td>Zero unverified figures reach a client; AM-rated brief usefulness ≥4/5; prep time down ≥30%</td>
+</tr>
+<tr>
+<td>Days 61–90</td>
+<td>Commission reconciler; Tableau dashboard; go/no-go for the region</td>
+<td>Agency CFO + Salesforce CSM</td>
+<td>Commission variances found ≥ manual baseline; on-time renewal (T-30 proposal delivered) ≥90%</td>
+</tr>
+</tbody></table>
+<h2 id="success-metrics">Success metrics (targets proposed)</h2>
+<p><strong>Leading</strong></p>
+<ul>
+<li>% of renewals triaged by T-120. Target 100%.</li>
+<li>Brief verification pass rate on first run. Target ≥90%; failures logged by field.</li>
+<li>Hours of AM prep per renewal, from time studies of 20 renewals before and after. Target −30%.</li>
+<li>% of proposals delivered by T-30. Target ≥90%.</li>
+</ul>
+<p><strong>Lagging</strong></p>
+<ul>
+<li>Revenue retention on the pilot office book vs the prior year and a control office. Target +1 pt over 12 months.</li>
+<li>Rate outcome: average renewal rate change vs the Ivans/CIAB benchmark for the same lines. Target at or below benchmark.</li>
+<li>Commission variance recovered in dollars.</li>
+<li>Errors reaching clients. Target 0; every miss gets a root-cause review.</li>
+</ul>
+<h2 id="porters-five-forces">Porter&#39;s Five Forces: AI renewal tooling for brokers</h2><div class="forces"><div class="force h"><b>Rivalry</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div><div class="force h"><b>New entrants</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div><div class="force m"><b>Substitutes</b><div class="meter"><i></i><i></i><i></i></div><span>Medium</span></div><div class="force h"><b>Buyer power</b><div class="meter"><i></i><i></i><i></i></div><span>Medium-High</span></div><div class="force h"><b>Supplier power</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div></div>
+<ul>
+<li><strong>Rivalry, High.</strong> Applied (Epic Conductor) and Vertafore (Velocity agents, Agentic Servicer) own the system of record and are adding renewal AI natively. Zywave&#39;s Advisor Agent already ships a 90-day renewal workflow with briefs and gap scoring. Salesforce competes from the CRM layer and has to win on cross-system orchestration and the producer&#39;s experience, not on data access.</li>
+<li><strong>New entrants, High.</strong> LLMs make a renewal brief cheap to build, and AI-native insurtechs are entering. I did not verify specific startups, so none are named. The barrier is AMS write access and E&amp;O trust, not the model.</li>
+<li><strong>Substitutes, Medium.</strong> Offshore service centers and managed services are the default substitute. Patra launched AI-powered managed services covering renewal certificate processing and policy checking (<a href="https://fintech.global/2026/09/17/patra-launches-ai-powered-managed-services-for-insurers/">FinTech Global, Sep 17, 2026</a>). Hiring more AMs is the other substitute. It is slow and adds fixed cost while organic growth is shrinking.</li>
+<li><strong>Buyer power, Medium-High.</strong> Brokers already pay for an AMS and often a CRM, and can wait for &quot;free&quot; AMS features. Large brokers will push for usage-based pricing. Small agencies show low AI investment: 11.5% of firms under $1.25M invested in AI vs 84.2% over $100M (Reagan, via <a href="https://www.insurancejournal.com/magazines/mag-features/2026/05/18/869973.htm">Insurance Journal</a>).</li>
+<li><strong>Supplier power, High.</strong> The key input is AMS data. Applied and Vertafore control API access and are also competitors. Model suppliers have low power, since BYOLLM allows switching.</li>
+</ul>
+<h2 id="business-case">Business case (all assumptions)</h2>
+<p>Assumptions: a $50M-revenue brokerage (commissions and fees); 84% retention (Liberty Mutual average); average commercial account revenue $10K, so 5,000 renewals a year; 200 accounts per AM, so 25 AMs. On book size: a secondary 2026 compilation cites a 2008 survey average of 197 commercial accounts per service person (UNVERIFIED, not opened); no current verified benchmark.</p>
+<ul>
+<li><strong>+1 pt retention:</strong> 1% × $50M = <strong>$500K</strong> revenue kept in year one. At 84% retention an account lasts on average 1 / (1 − 0.84) = 6.25 years. That makes undiscounted lifetime revenue ≈ <strong>$3.1M</strong>.</li>
+<li><strong>Enterprise value of that +1 pt:</strong> $500K × 25% EBITDA margin (inside the 23.2–30.7% range) = $125K. At a 10–15× multiple that is <strong>$1.25M–$1.9M</strong>. The multiple range comes from a 2026 InsurBanc webinar reported by Insurance Journal, not from Reagan.</li>
+<li><strong>Hours saved:</strong> 5,000 renewals × 2.5 hrs saved (6 hrs baseline prep, −40%; both assumptions) = 12,500 hrs. Loaded AM cost: $85K salary × 1.3 / 2,000 hrs = $55/hr. Savings ≈ <strong>$690K/yr</strong>, or about 7 AM FTE of capacity at 1,700 productive hrs each. The point is to grow book size per AM, not to cut staff.</li>
+<li><strong>Run cost:</strong> ~$12K/yr in Flex Credits, plus licenses, integration and Data 360 (not estimated).</li>
+</ul>
+<h2 id="top-5-risks-and-mitigations">Top 5 risks and mitigations</h2>
+<ol>
+<li><strong>Wrong figure reaches a client.</strong> Deterministic verification against the live AMS, a block on failure, and named approval.</li>
+<li><strong>AMS data gaps or unmatched downloads.</strong> A pre-flight completeness gate; the brief says what is missing instead of guessing.</li>
+<li><strong>AMS vendors restrict access or bundle a competing feature.</strong> Read-only, partner-sanctioned integration paths. Position the desk as orchestration across AMS, email and carriers.</li>
+<li><strong>E&amp;O exposure from coverage-gap advice.</strong> Flags are advisory and cite their source field; the AM confirms each one; review sign-off is logged.</li>
+<li><strong>AMs don&#39;t adopt it.</strong> Shadow mode first, AM-rated usefulness as a gate, and time saved returned to the AM&#39;s book rather than added headcount cuts.</li>
+</ol>
+<h2 id="three-live-computations-for-the-demo">Three live computations for the demo</h2>
+<ol>
+<li><strong>Premium total check:</strong> <code>pass = |Σ line_premium_i − stated_total| ≤ $0.01</code>. Demo case: Σ = $197,300 vs stated $196,300 → Δ $1,000 → <strong>FAIL, brief blocked</strong>.</li>
+<li><strong>Rate vs exposure split:</strong> <code>premium_change = P_ren / P_exp − 1</code>; <code>rate_change = (P_ren / E_ren) / (P_exp / E_exp) − 1</code>; <code>exposure_change = E_ren / E_exp − 1</code>. This shows whether an increase is price or growth, which is the input for the remarket decision.</li>
+<li><strong>Commission variance:</strong> <code>expected = premium × commission_rate × producer_split</code>; <code>variance = statement_amount − expected</code>; flag if <code>|variance| &gt; max($25, 1% × expected)</code> (tolerance proposed).</li>
+</ol>
+<h2 id="sources" class="sources">Sources (all opened Dec 4, 2026)</h2>
+<ul>
+<li>Zennify, Sep 29, 2026: <a href="https://zennify.com/articles/four-insurance-teams-on-closing-the-gap-between-quote-and-bind">https://zennify.com/articles/four-insurance-teams-on-closing-the-gap-between-quote-and-bind</a></li>
+<li>Insurance Journal, Nov 18, 2026 (CIAB Q3): <a href="https://www.insurancejournal.com/news/national/2026/11/18/892982.htm">https://www.insurancejournal.com/news/national/2026/11/18/892982.htm</a></li>
+<li>Risk &amp; Insurance, Oct 23, 2026 (Marsh Q3): <a href="https://riskandinsurance.com/commercial-pc-insurance-rates-fall-for-ninth-straight-quarter-as-property-softens-further/">https://riskandinsurance.com/commercial-pc-insurance-rates-fall-for-ninth-straight-quarter-as-property-softens-further/</a></li>
+<li>Risk &amp; Insurance, Oct 30, 2026 (Ivans Q3): <a href="https://riskandinsurance.com/commercial-insurance-renewal-rates-cooled-across-most-lines-in-q3-2026-ivans/">https://riskandinsurance.com/commercial-insurance-renewal-rates-cooled-across-most-lines-in-q3-2026-ivans/</a></li>
+<li>Insurance Journal, May 18, 2026 (Reagan): <a href="https://www.insurancejournal.com/magazines/mag-features/2026/05/18/869973.htm">https://www.insurancejournal.com/magazines/mag-features/2026/05/18/869973.htm</a></li>
+<li>Big &quot;I&quot;, Aug 12, 2026: <a href="https://www.independentagent.com/news/big-i-and-reagan-consulting-release-2026-best-practices-study-update/">https://www.independentagent.com/news/big-i-and-reagan-consulting-release-2026-best-practices-study-update/</a></li>
+<li>IA Magazine, Jul 15, 2026: <a href="https://www.iamagazine.com/news/retention-success-happens-beyond-renewal-says-liberty-mutual-study/">https://www.iamagazine.com/news/retention-success-happens-beyond-renewal-says-liberty-mutual-study/</a></li>
+<li>IA Magazine, Aug 20, 2026: <a href="https://www.iamagazine.com/news/agents-using-ai-save-4-hours-a-week-says-liberty-mutual-study/">https://www.iamagazine.com/news/agents-using-ai-save-4-hours-a-week-says-liberty-mutual-study/</a></li>
+<li>Insurance Business, Sep 9, 2026: <a href="https://www.insurancebusinessmag.com/us/news/breaking-news/the-30day-renewal-is-dead--why-brokers-are-starting-earlier-than-ever-589195.aspx">https://www.insurancebusinessmag.com/us/news/breaking-news/the-30day-renewal-is-dead--why-brokers-are-starting-earlier-than-ever-589195.aspx</a></li>
+<li>Insurance Business, Sep 29, 2026 (Epic Conductor): <a href="https://www.insurancebusinessmag.com/us/news/technology/applied-systems-builds-ai-directly-into-epic-to-automate-agency-workflows-591593.aspx">https://www.insurancebusinessmag.com/us/news/technology/applied-systems-builds-ai-directly-into-epic-to-automate-agency-workflows-591593.aspx</a></li>
+<li>Coverager (Vertafore Agentic Agency, 2026): <a href="https://coverager.com/vertafore-unveils-agentic-agency-vision-to-accelerate-distribution-velocity-for-independent-agencies/">https://coverager.com/vertafore-unveils-agentic-agency-vision-to-accelerate-distribution-velocity-for-independent-agencies/</a></li>
+<li>Zywave Advisor Agent: <a href="https://www.zywave.com/ai/advisor-agent/">https://www.zywave.com/ai/advisor-agent/</a></li>
+<li>FinTech Global, Sep 17, 2026 (Patra): <a href="https://fintech.global/2026/09/17/patra-launches-ai-powered-managed-services-for-insurers/">https://fintech.global/2026/09/17/patra-launches-ai-powered-managed-services-for-insurers/</a></li>
+<li>Salesforce brokerage product page: <a href="https://www.salesforce.com/financial-services/insurance-brokerage-management-software/">https://www.salesforce.com/financial-services/insurance-brokerage-management-software/</a></li>
+<li>Salesforce brokerage datasheet: <a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/Industry%20-%20Financial%20Services/Agentforce-Financial-Services-for-Insurance-Brokerages-Datasheet.pdf">https://www.salesforce.com/en-us/wp-content/uploads/sites/4/Industry%20-%20Financial%20Services/Agentforce-Financial-Services-for-Insurance-Brokerages-Datasheet.pdf</a></li>
+<li>Salesforce FSC brokerage pricing: <a href="https://www.salesforce.com/financial-services/pricing/insurance-brokerage-pricing/">https://www.salesforce.com/financial-services/pricing/insurance-brokerage-pricing/</a></li>
+<li>Agentforce pricing: <a href="https://www.salesforce.com/agentforce/pricing/">https://www.salesforce.com/agentforce/pricing/</a></li>
+<li>Agent Script: <a href="https://www.salesforce.com/agentforce/script/">https://www.salesforce.com/agentforce/script/</a></li>
+<li>Salesforce press release, Sep 11, 2026: <a href="https://www.salesforce.com/ap/news/press-releases/2026/09/11/salesforce-introduces-the-trusted-enterprise-ai-harness/">https://www.salesforce.com/ap/news/press-releases/2026/09/11/salesforce-introduces-the-trusted-enterprise-ai-harness/</a></li>
+<li>SalesforceBen, Oct 13, 2025 (Data 360): <a href="https://www.salesforceben.com/salesforce-data-cloud-renamed-to-data-360-as-part-of-agentforce-360/">https://www.salesforceben.com/salesforce-data-cloud-renamed-to-data-360-as-part-of-agentforce-360/</a></li>
+<li>NAIC, Dec 4, 2023: <a href="https://content.naic.org/article/naic-members-approve-model-bulletin-use-ai-insurers">https://content.naic.org/article/naic-members-approve-model-bulletin-use-ai-insurers</a></li>
+<li>Vertafore AMS360 Help (IVANS Download): <a href="https://help.vertafore.com/AMS360/content/contextsensitive/download-integration/dlivans_download.htm">https://help.vertafore.com/AMS360/content/contextsensitive/download-integration/dlivans_download.htm</a></li>
+<li>Applied Epic SDK docs: <a href="https://help.appliedsystems.com/Help/EpicSDK/2021.2/html/c25eae46-22d0-4ec2-af62-803609e9e1b3.htm">https://help.appliedsystems.com/Help/EpicSDK/2021.2/html/c25eae46-22d0-4ec2-af62-803609e9e1b3.htm</a></li>
+<li>UNVERIFIED / not opened: MarketScout Q3 2026; Salesforce supported-models page (403); NAIC adoption tracker (unreadable PDF); Prompt Builder blog (search result only); Willis/Aon renewal timelines.</li>
+</ul>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Concept work by Aayan Rehman with fictional sample data. Every company, client and carrier in the demos is made up. Not affiliated with or endorsed by Salesforce. Figures marked "assumption" or "proposed" are mine; everything else links to its source.</p>
+</div></footer>
+<script>addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+<script>
+const links=[...document.querySelectorAll('.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(h=>io.observe(h));
+</script>
+</body></html>

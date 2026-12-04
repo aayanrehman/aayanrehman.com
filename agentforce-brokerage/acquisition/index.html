@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acquisition day one | Agentforce for insurance brokers</title>
+<meta name="description" content="Sell Agentforce to serial broker acquirers as a day-one integration tool, triggered by each closed deal, not as general productivity software. The buyer ge"><meta name="author" content="Aayan Rehman">
+<link rel="canonical" href="https://aayanrehman.com/agentforce-brokerage/acquisition/">
+<meta property="og:title" content="Acquisition day one | Agentforce for insurance brokers"><meta property="og:description" content="Sell Agentforce to serial broker acquirers as a day-one integration tool, triggered by each closed deal, not as general productivity software. The buyer ge">
+<meta property="og:image" content="https://aayanrehman.com/og.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/agentforce-brokerage/style.css">
+</head><body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="me" href="/">Aayan Rehman</a>
+<a class="tab" href="/agentforce-brokerage/">Overview</a>
+<a class="tab on" href="/agentforce-brokerage/acquisition/">Acquisition day one</a>
+<a class="tab" href="/agentforce-brokerage/eo/">Make AI insurable</a>
+<a class="tab" href="/agentforce-brokerage/renewals/">The renewal desk</a>
+</div></nav>
+<main class="wrap">
+<header class="phead"><div><p class="kicker">Play 1, for new logos</p><h1>Acquisition day one</h1><p class="lede">When a broker buys an agency, agents read the acquired book on day one and rank the commission that could walk out in the next 120 days.</p></div></header>
+<section class="demo-slot" aria-label="Interactive demo"><style>
+.acq{position:relative}
+.acq-body{padding:18px;display:grid;gap:16px;background:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi span{font-size:13px;color:var(--muted);display:block;line-height:1.3}
+.kpi b{display:block;font:400 34px/1.1 var(--serif);margin:6px 0 2px;font-variant-numeric:tabular-nums;transition:color .3s}
+.kpi small{font-size:12.5px;color:var(--muted)}
+.kpi.hot b{color:var(--amber)}
+.kpi.drop b{animation:pop .5s var(--spring);color:var(--teal)}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.panel h3{font:600 13.5px var(--sans);color:var(--muted);margin:0 0 10px}
+.lane{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.lane:last-child{border-bottom:0}
+.lane .ic{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);position:relative;display:grid;place-items:center}
+.lane.run .ic{border-color:transparent}
+.lane.run .ic::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:2px solid var(--teal);border-right-color:transparent;animation:spin .7s linear infinite}
+.lane.done .ic{background:var(--teal);border-color:var(--teal)}
+.lane.done .ic::before{content:"";width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.lane .nm{font-weight:600;font-size:14px;line-height:1.25}
+.lane .cur{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lane .tr{height:4px;background:var(--chrome);border-radius:4px;margin-top:5px;overflow:hidden}
+.lane .tr i{display:block;height:100%;width:0;background:var(--teal);border-radius:4px}
+.lane .ct{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.queue table{width:100%;border-collapse:collapse;font-size:14px}
+.queue th{text-align:left;font-weight:600;font-size:12.5px;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.queue td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.queue tr.row{cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s var(--spring),background .2s}
+.queue tr.row.in{opacity:1;transform:none}
+.queue tr.row:hover{background:var(--soft)}
+.queue tr.row.sel{background:var(--teal-soft)}
+.queue td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:999px;margin:1px 2px 1px 0;white-space:nowrap;background:var(--chrome)}
+.tag.a{background:var(--amber-soft);color:var(--amber-ink)}
+.tag.ok{background:var(--teal-soft);color:var(--teal)}
+.wt{display:inline-block;width:52px;height:6px;border-radius:4px;background:var(--chrome);vertical-align:middle;margin-left:6px;overflow:hidden}
+.wt i{display:block;height:100%;border-radius:4px;transition:width .5s var(--ease),background .5s}
+.drawer{position:absolute;top:46px;right:0;bottom:0;width:min(420px,100%);background:var(--surface);border-left:1px solid var(--line-2);box-shadow:-24px 0 48px -28px rgba(60,45,20,.4);
+  transform:translateX(105%);transition:transform .45s var(--ease);z-index:6;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer .dh{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.drawer .dh b{font:500 22px/1.2 var(--serif);display:block}
+.drawer .dh span{font-size:13px;color:var(--muted)}
+.drawer .x{position:absolute;right:12px;top:12px;padding:6px 10px;background:transparent;border:1px solid var(--line-2)}
+.drawer .db{padding:14px 20px;overflow:auto;flex:1}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px;margin-bottom:14px}
+.facts dt{color:var(--muted)}.facts dd{margin:0;font-variant-numeric:tabular-nums}
+.act{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:14px;transition:background .3s,border-color .3s}
+.act .bx{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line-2);margin-top:2px;display:grid;place-items:center;transition:all .3s var(--spring)}
+.act.done{background:var(--teal-soft);border-color:#bfe1de}
+.act.done .bx{background:var(--teal);border-color:var(--teal)}
+.act.done .bx::before{content:"";width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.act small{display:block;color:var(--muted);font-size:12.5px}
+.drawer .df{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.drawer .df .delta{font-size:13px;color:var(--teal);font-weight:600}
+.acq .foot{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.acq .status{flex:1;min-width:220px;font-size:14px;color:var(--muted)}
+.acq .status b{color:var(--ink)}
+.cursor{position:fixed;z-index:50;width:22px;height:22px;pointer-events:none;opacity:0;left:0;top:0;transition:transform .9s var(--ease),opacity .3s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.cursor.show{opacity:1}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.mid{grid-template-columns:1fr}.kpi b{font-size:26px}.queue .hide-s{display:none}.drawer{top:0;position:fixed;z-index:60}}
+</style>
+
+<div class="win acq" id="acq">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div>
+    <div class="title"><b>Day 1</b> of the integration: Pine Ridge Insurance Agency, acquired by Northgate Partners</div>
+    <div class="live" id="aLive"><i></i><span id="aLiveT">Ready</span></div></div>
+  <div class="acq-body">
+    <div class="kpis">
+      <div class="kpi hot" id="k1"><span>Commission at risk, next 120 days</span><b id="k1v">$0</b><small id="k1s">weighted by risk</small></div>
+      <div class="kpi" id="k2"><span>Book tied to a departing producer</span><b id="k2v">0%</b><small id="k2s">&nbsp;</small></div>
+      <div class="kpi" id="k3"><span>Commission shortfall, carriers over 5%</span><b id="k3v">$0</b><small id="k3s">&nbsp;</small></div>
+      <div class="kpi" id="k4"><span>Coverage gaps and cross-sell</span><b id="k4v">0</b><small id="k4s">&nbsp;</small></div>
+    </div>
+    <div class="mid">
+      <div class="panel"><h3>Five agents working the acquired book</h3><div id="lanes"></div></div>
+      <div class="panel chart"><h3>Commission renewing by month, colored by risk</h3><div id="chart"></div>
+        <div class="legend"><span><i style="background:var(--amber)"></i>High risk (weight 1.0)</span><span><i style="background:#EDC27D"></i>Medium (0.5)</span><span><i style="background:var(--teal)"></i>Low (0.2)</span><span><i style="background:var(--chrome)"></i>First 120 days</span></div></div>
+    </div>
+    <div class="panel queue"><h3>Action queue: renewals in the next 120 days, ranked by commission at risk</h3>
+      <table><thead><tr><th>Account</th><th class="num">Renews in</th><th class="hide-s">Producer</th><th class="num">Commission</th><th>Why it's at risk</th><th class="num">Risk</th></tr></thead><tbody id="q"></tbody></table></div>
+  </div>
+  <aside class="drawer" id="drawer" aria-label="Account detail">
+    <button class="x" id="dx" aria-label="Close">Close</button>
+    <div class="dh"><b id="dName"></b><span id="dSub"></span></div>
+    <div class="db"><dl class="facts" id="dFacts"></dl><div id="dActs"></div></div>
+    <div class="df"><button class="b-main" id="dApprove">Approve all</button><span class="delta" id="dDelta"></span></div>
+  </aside>
+  <div class="foot"><div class="status" id="aStatus" aria-live="polite">Starting.</div><button class="b-main" id="aReplay">Replay</button></div>
+</div>
+<svg class="cursor" id="aCur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9.5-6.6 1.3 3.9 7.4-2.8 1.5-3.9-7.5L4 18.6z" fill="#1D2B2F" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+
+<script src="/agentforce-brokerage/acquisition/acq-data.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const DAY = Date.parse(ACQ.deal.close);
+const days = a => Math.round((Date.parse(a.expires) - DAY) / 864e5);
+const departing = new Set(ACQ.deal.producers.filter(p => p.departing).map(p => p.name));
+const NEW_OWNER = 'S. Patel';
+let A, token = 0;
+
+/* ---- the three live computations ---- */
+// risk weight: 1.0 departing producer or BOR not confirmed (and no letter out); 0.5 letter out or carrier not notified; 0.2 otherwise
+const weight = a => (departing.has(a.producer) || (!a.bor_confirmed && !a.bor_sent)) ? 1 : (!a.bor_confirmed || !a.carrier_notified) ? .5 : .2;
+const window120 = () => A.filter(a => days(a) >= 0 && days(a) <= 120);
+const rar = () => window120().reduce((s, a) => s + a.expected_comm * weight(a), 0);
+const book = () => A.reduce((s, a) => s + a.expected_comm, 0);
+const depExposure = () => A.filter(a => departing.has(a.producer)).reduce((s, a) => s + a.expected_comm, 0);
+function variance() {
+  const c = {};
+  A.forEach(a => { c[a.carrier] ??= {e: 0, r: 0}; c[a.carrier].e += a.expected_comm; c[a.carrier].r += a.received_comm; });
+  const flagged = Object.entries(c).filter(([, v]) => (v.e - v.r) / v.e > .05);
+  return {total: flagged.reduce((s, [, v]) => s + v.e - v.r, 0), names: flagged.map(([k, v]) => `${k} ${Math.round((v.e - v.r) / v.e * 100)}%`)};
+}
+const why = a => [
+  departing.has(a.producer) && ['a', 'Producer leaving'],
+  !a.bor_confirmed && [a.bor_sent ? '' : 'a', a.bor_sent ? 'BOR letter sent' : 'BOR not confirmed'],
+  !a.carrier_notified && ['', 'Carrier not notified'],
+  a.received_comm < a.expected_comm && ['a', 'Commission short'],
+  a.gap && ['a', 'Coverage gap'],
+  a.benefits_elsewhere && ['ok', 'Benefits cross-sell'],
+].filter(Boolean);
+const actions = a => [
+  departing.has(a.producer) && {k: 'reassign', t: `Reassign from ${a.producer} to ${NEW_OWNER}`, s: 'Producer Split Manager updates the split; the client gets an intro from the new producer'},
+  !a.bor_confirmed && !a.bor_sent && {k: 'bor', t: 'Send broker-of-record letter for signature', s: 'Tracked in Broker of Record Tracker until the carrier confirms'},
+  !a.carrier_notified && {k: 'notify', t: `Notify ${a.carrier} of the change of agency`, s: 'Drafted by the agent, approved by the account manager'},
+  a.received_comm < a.expected_comm && {k: 'comm', t: `Open a commission dispute for ${money(a.expected_comm - a.received_comm)}`, s: 'Expected from the policy, received from the direct-bill statement'},
+  a.gap && {k: 'gap', t: `Flag to producer: ${a.gap}`, s: 'Advisory; the producer confirms with the client'},
+  a.benefits_elsewhere && {k: 'xs', t: 'Add an employee benefits opportunity', s: 'Group benefits are placed with another broker'},
+].filter(Boolean);
+
+/* ---- render ---- */
+const LANES = [['Book import', 'Reads the AMS export: policies, producers, commissions'], ['Renewal triage', 'Finds every renewal in the next 120 days'], ['Producer transition', 'Maps accounts of departing producers'], ['Commission audit', 'Expected vs received, by carrier'], ['Coverage and cross-sell', 'Gaps against schedules; lines placed elsewhere']];
+function renderLanes() {
+  $('lanes').innerHTML = LANES.map((l, i) => `<div class="lane" id="ln${i}"><div class="ic"></div><div style="min-width:0"><div class="nm">${l[0]}</div><div class="cur" id="lc${i}">${l[1]}</div><div class="tr"><i id="lb${i}"></i></div></div><div class="ct" id="ln${i}c">0 / ${A.length}</div></div>`).join('');
+}
+function renderChart(grow = 1) {
+  const W = 560, H = 210, padL = 8, padB = 24, months = [];
+  const d0 = new Date(ACQ.deal.close);
+  for (let m = 0; m < 12; m++) months.push(new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + m, 1)));
+  const sums = months.map(() => ({1: 0, .5: 0, .2: 0}));
+  A.forEach(a => { const e = new Date(a.expires); const i = (e.getUTCFullYear() - d0.getUTCFullYear()) * 12 + e.getUTCMonth() - d0.getUTCMonth(); if (i >= 0 && i < 12) sums[i][weight(a)] += a.expected_comm; });
+  const max = Math.max(...sums.map(s => s[1] + s[.5] + s[.2])) * 1.1, bw = (W - padL) / 12;
+  const y = v => (H - padB) * v / max * grow;
+  const winW = bw * 4;
+  let g = `<rect x="${padL}" y="0" width="${winW}" height="${H - padB}" rx="8" fill="var(--chrome)"/><text x="${padL + 8}" y="16" font-size="11" fill="var(--muted)">first 120 days</text>`;
+  months.forEach((m, i) => {
+    let yy = H - padB; const x = padL + i * bw + bw * .2, w = bw * .6;
+    [[1, 'var(--amber)'], [.5, '#EDC27D'], [.2, 'var(--teal)']].forEach(([k, c]) => { const h = y(sums[i][k]); if (h > 0) { yy -= h; g += `<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="3" fill="${c}"/>`; } });
+    g += `<text x="${x + w / 2}" y="${H - 7}" font-size="11" text-anchor="middle" fill="var(--muted)">${m.toLocaleString('en-US', {month: 'short', timeZone: 'UTC'})}</text>`;
+  });
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Commission renewing by month">${g}</svg>`;
+}
+const rank = () => window120().map(a => ({a, r: a.expected_comm * weight(a)})).sort((x, y) => y.r - x.r);
+function renderQueue(animate) {
+  const rows = rank().slice(0, 8);
+  $('q').innerHTML = rows.map(({a, r}) => `<tr class="row${animate ? '' : ' in'}" data-id="${a.id}"><td><b>${a.name}</b><br><span style="font-size:12px;color:var(--muted)">${a.industry}</span></td><td class="num">${days(a)} days</td><td class="hide-s">${a.producer}</td><td class="num">${money(a.expected_comm)}</td><td>${why(a).map(([c, t]) => `<span class="tag ${c}">${t}</span>`).join('')}</td><td class="num">${money(r)}<span class="wt"><i style="width:${weight(a) * 100}%;background:${weight(a) === 1 ? 'var(--amber)' : weight(a) === .5 ? '#EDC27D' : 'var(--teal)'}"></i></span></td></tr>`).join('');
+  document.querySelectorAll('#q tr.row').forEach(tr => tr.addEventListener('click', () => openDrawer(tr.dataset.id)));
+}
+function count(el, to, fmt, ms = 900) {
+  const from = +(el.dataset.v || 0); el.dataset.v = to; const t0 = performance.now();
+  if (reduce) { el.textContent = fmt(to); return; }
+  const f = now => { const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+function kpis(which = [1, 2, 3, 4]) {
+  const v = variance(), gaps = A.filter(a => a.gap).length, xs = A.filter(a => a.benefits_elsewhere).length;
+  if (which.includes(1)) { count($('k1v'), rar(), money); $('k1s').textContent = `${window120().length} renewals, weighted by risk`; }
+  if (which.includes(2)) { count($('k2v'), depExposure() / book() * 100, n => Math.round(n) + '%'); $('k2s').textContent = `${money(depExposure())} of ${money(book())} commission`; }
+  if (which.includes(3)) { count($('k3v'), v.total, money); $('k3s').textContent = v.names.join(', '); }
+  if (which.includes(4)) { count($('k4v'), gaps + xs, n => Math.round(n)); $('k4s').textContent = `${gaps} coverage gaps, ${xs} benefits opportunities`; }
+}
+
+/* ---- drawer ---- */
+let cur = null;
+function openDrawer(id) {
+  cur = A.find(a => a.id === id);
+  document.querySelectorAll('#q tr.row').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === id));
+  $('dName').textContent = cur.name;
+  $('dSub').textContent = `${cur.industry}, renews in ${days(cur)} days with ${cur.carrier}`;
+  $('dFacts').innerHTML = [['Premium', money(cur.premium)], ['Commission rate', (cur.comm_rate * 100).toFixed(1) + '%'], ['Expected commission', money(cur.expected_comm)], ['Received so far', money(cur.received_comm)], ['Producer', cur.producer + (departing.has(cur.producer) ? ' (leaving after close)' : '')], ['Commission at risk', money(cur.expected_comm * weight(cur))]].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const acts = actions(cur);
+  $('dActs').innerHTML = acts.length ? acts.map(x => `<div class="act" data-k="${x.k}"><div class="bx"></div><div>${x.t}<small>${x.s}</small></div></div>`).join('') : '<p style="color:var(--muted)">No open actions.</p>';
+  $('dApprove').disabled = !acts.length; $('dDelta').textContent = '';
+  $('drawer').classList.add('open');
+}
+$('dx').addEventListener('click', () => { $('drawer').classList.remove('open'); document.querySelectorAll('#q tr.row').forEach(tr => tr.classList.remove('sel')); });
+$('dApprove').addEventListener('click', async () => {
+  const before = rar(), a = cur;
+  for (const el of document.querySelectorAll('#dActs .act')) {
+    el.classList.add('done'); const k = el.dataset.k;
+    if (k === 'reassign') a.producer = NEW_OWNER;
+    if (k === 'bor') a.bor_sent = true;
+    if (k === 'notify') a.carrier_notified = true;
+    await sleep(260);
+  }
+  $('dApprove').disabled = true;
+  const after = rar();
+  $('dDelta').textContent = `Commission at risk down ${money(before - after)}`;
+  kpis([1, 2]); $('k1').classList.remove('drop'); void $('k1').offsetWidth; $('k1').classList.add('drop');
+  renderChart(); renderQueue(false); document.querySelector(`#q tr[data-id="${a.id}"]`)?.classList.add('sel');
+  $('aStatus').innerHTML = `<b>Approved for ${a.name}.</b> Commission at risk fell by ${money(before - after)}, recomputed live from the book.`;
+});
+
+/* ---- autoplay ---- */
+const cursor = $('aCur');
+async function clickWith(el, my) {
+  const r = el.getBoundingClientRect();
+  if (innerWidth < 900 || r.bottom < 0 || r.top > innerHeight) { await sleep(700); el.click(); return; }
+  cursor.style.transform = `translate(${innerWidth * .5}px,${innerHeight * .8}px)`; cursor.classList.add('show'); await sleep(50);
+  cursor.style.transform = `translate(${r.left + Math.min(r.width * .5, 120)}px,${r.top + r.height * .5}px)`; await sleep(950);
+  if (my === token) el.click(); await sleep(350); cursor.classList.remove('show');
+}
+async function run() {
+  const my = ++token, alive = () => my === token;
+  A = JSON.parse(JSON.stringify(ACQ.accounts));
+  $('drawer').classList.remove('open'); ['k1v', 'k2v', 'k3v', 'k4v'].forEach(id => { $(id).dataset.v = 0; });
+  $('k1v').textContent = '$0'; $('k2v').textContent = '0%'; $('k3v').textContent = '$0'; $('k4v').textContent = '0';
+  renderLanes(); renderChart(0); $('q').innerHTML = '';
+  $('aLive').classList.add('on'); $('aLiveT').textContent = 'Agents running';
+  $('aStatus').innerHTML = `<b>Deal closed.</b> Importing ${A.length} accounts from the acquired agency's AMS export.`;
+  // five lanes in parallel, different speeds; each KPI lands when its lane finishes
+  const speeds = [26, 44, 52, 60, 70], land = {2: [1], 3: [2], 4: [3], 5: [4]};
+  const lanes = speeds.map((sp, i) => (async () => {
+    await sleep(i * 220); $('ln' + i).classList.add('run');
+    for (let n = 1; n <= A.length; n++) {
+      if (!alive()) return;
+      $('lb' + i).style.width = n / A.length * 100 + '%'; $(`ln${i}c`).textContent = `${n} / ${A.length}`;
+      $('lc' + i).textContent = A[n - 1].name; await sleep(sp);
+    }
+    $('ln' + i).classList.replace('run', 'done'); $('lc' + i).textContent = LANES[i][1];
+    if (land[i + 1]) kpis(land[i + 1]);
+    if (i === 1) { for (let k = 1; k <= 20; k++) { renderChart(k / 20); await sleep(25); } }
+  })());
+  await Promise.all(lanes); if (!alive()) return;
+  $('aStatus').innerHTML = `<b>${A.length} accounts read.</b> ${window120().length} renew in the first 120 days. Ranked by commission at risk.`;
+  renderQueue(true);
+  for (const tr of document.querySelectorAll('#q tr.row')) { await sleep(110); tr.classList.add('in'); }
+  await sleep(1200); if (!alive()) return;
+  const top = document.querySelector('#q tr.row'); await clickWith(top, my); if (!alive()) return;
+  $('aStatus').innerHTML = `<b>${cur.name}</b>: the agents propose ${actions(cur).length} actions. A person approves them.`;
+  await sleep(1800); if (!alive()) return;
+  await clickWith($('dApprove'), my);
+  $('aLive').classList.remove('on'); $('aLiveT').textContent = 'Your turn: click any account';
+}
+$('aReplay').addEventListener('click', run);
+const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(run, 500); } }, {threshold: .01, rootMargin: '0px 0px -25% 0px'});
+io.observe($('acq'));
+})();
+</script>
+</section>
+<div class="doc-grid">
+<aside class="toc"><p>On this page</p><ol><li><a href="#thesis">Thesis</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#tool-stack">Tool stack</a></li><li><a href="#what-production-needs">What production needs</a></li><li><a href="#30-60-90-pilot">30/60/90 pilot</a></li><li><a href="#success-metrics">Success metrics</a></li><li><a href="#porters-five-forces">Porter&#39;s Five Forces</a></li><li><a href="#business-case-sizing">Business case sizing</a></li><li><a href="#top-5-risks-and-mitigations">Top 5 risks and mitigations</a></li><li><a href="#three-live-computations-for-the-demo">Three live computations for the demo</a></li><li><a href="#sources">Sources</a></li></ol></aside>
+<article class="prose"><h1>Play 1: Acquisition day one</h1>
+<p><em>Research as of Dec 4, 2026. Source numbers in brackets refer to section 12. &quot;Assumption&quot; and &quot;proposed&quot; mark numbers I made up for planning; everything else comes from a source.</em></p>
+<h2 id="thesis">Thesis</h2>
+<p>Sell Agentforce to serial broker acquirers as a day-one integration tool, triggered by each closed deal, not as general productivity software. The buyer gets one answer in the first week: which revenue in the acquired book could leave in the next 120 days, and who has to act on it.</p>
+<p><strong>Why this isn&#39;t obvious to the team.</strong> The product is positioned around unifying producers and account managers [3]. The acquisition use case shows up only as a side example in the launch post, where splits get reassigned &quot;if a broker leaves the company or an acquisition occurs&quot; [2]. Two more things hide it. The buyer is a PE-backed platform&#39;s integration or finance lead, not the agency principal. And the hardest data (the acquired agency&#39;s AMS) sits outside Salesforce. Salesforce&#39;s own MuleSoft docs say AMS data has no modern API and propose RPA to reach it [14].</p>
+<h2 id="evidence">Evidence</h2>
+<ul>
+<li><strong>Deal volume is large but falling.</strong> OPTIS counted 695 agency deals in 2025, down 12% from 787, with 95 unique buyers, down from 104 [5][6]. In H1 2026 it counted 292 US and Canadian deals, down 15% year over year and the slowest start since 2016 [7]. Fewer deals per buyer means each integration carries more weight.</li>
+<li><strong>Buyers are concentrated and PE-backed.</strong> PE-backed and hybrid buyers made 73% of 2025 acquisitions. The top four were BroadStreet (69), Hub International (49), Inszone (45) and Leavitt Group (29) [6]. Together those four made 192 of 695 deals (27.6%). <em>Note: Insurance Journal prints BroadStreet at 29 [5] and Insurance Business at 69 [6]. 69 fits the stated 23% drop from 90, so I use 69.</em></li>
+<li><strong>The market&#39;s own CEOs say data comes before AI.</strong> ALKEME CEO Curtis Barton says AI must run on standard SOPs and starts with &quot;getting your data in one spot.&quot; The same article says platforms often let acquired agencies keep separate systems, which makes later consolidation hard [7].</li>
+<li><strong>E&amp;O exposure is called the most underrated integration risk.</strong> A Nov 2026 piece lists the failure modes: coverage producers can&#39;t see because it sits on the old system, renewal notices that never reach clients during the transition, legacy non-ACORD fields lost in migration, and carriers not told of the ownership change, which breaks contingent commission math [8].</li>
+<li><strong>Producer and licensing breakage.</strong> Fragmented post-deal compliance leads to &quot;sales under lapsed licenses&quot; and &quot;unlicensed commissions payouts&quot; (vendor-sponsored source) [9].</li>
+<li><strong>Salesforce already has the right objects.</strong> The product includes Broker of Record Tracker, Producer Split Manager, Direct Bill Commission Processor and Expected Revenue Tracker, which &quot;compares expected revenue with actual commissions to flag discrepancies&quot; [3][4].</li>
+<li><strong>AI adoption among agencies jumped.</strong> The 2026 Big &quot;I&quot; study found 46% of agencies use AI, up from 15% in 2024. Security and privacy concerns are a top barrier (48%) [12].</li>
+</ul>
+<h2 id="how-it-works">How it works (deal close to day 100)</h2>
+<p><strong>Data objects.</strong> The flow reads and writes Account, Insurance Policy and Insurance Policy Coverage [16], plus Broker Of Record, Commission Statement, Commission Statement Line Item and Producer Split Role Assignment. <em>The last four names come from Salesforce&#39;s developer data model, which I could not open (403). UNVERIFIED by me.</em> Product features named below are verified [3][4]. The agent names are proposed.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Agent (proposed name)</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Human approval</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–2</td>
+<td><strong>Book Intake Agent</strong></td>
+<td>AMS export (Epic API/SDK, AMS360 API or CSV), IVANS download history</td>
+<td>Accounts, policies, coverages, producers loaded into a staging space in Data 360. Data-quality report: missing X-dates, orphan policies, unmapped carriers</td>
+<td>Integration lead signs off the field mapping before anything writes to production objects</td>
+</tr>
+<tr>
+<td>2–5</td>
+<td><strong>Revenue-at-Risk Agent</strong></td>
+<td>Staged book, departing-producer list from the deal team, carrier list</td>
+<td>Ranked worklist: renewals in 120 days, accounts tied to departing producers, BOR exposure, carrier-notification gaps</td>
+<td>Read-only. The regional leader assigns owners</td>
+</tr>
+<tr>
+<td>5–30</td>
+<td><strong>Producer Transition Agent</strong></td>
+<td>Producer Split Manager definitions, employment and non-solicit status</td>
+<td>Proposed split reassignments per account and policy</td>
+<td>Finance or comp lead approves each batch before writing. Splits are money</td>
+</tr>
+<tr>
+<td>5–45</td>
+<td><strong>BOR &amp; Carrier Notice Agent</strong></td>
+<td>Broker of Record Tracker, carrier appointments</td>
+<td>Draft BOR letters and carrier ownership notices, tracked to signed or acknowledged</td>
+<td>Licensed producer or ops lead reviews and sends. The agent never sends</td>
+</tr>
+<tr>
+<td>30–100</td>
+<td><strong>Commission Reconciliation Agent</strong></td>
+<td>Carrier statements via Direct Bill Commission Processor, Expected Revenue Tracker</td>
+<td>Variance list (expected vs received) by carrier and policy, with likely causes such as an old agency code</td>
+<td>Controller approves any write-off or carrier dispute</td>
+</tr>
+<tr>
+<td>30–100</td>
+<td><strong>Coverage &amp; Cross-sell Agent</strong></td>
+<td>Coverages by account, line-of-business mix of the parent</td>
+<td>Gap list such as auto without umbrella. Producer briefs drafted in Slack</td>
+<td>Licensed producer decides any client recommendation</td>
+</tr>
+</tbody></table>
+<p>Slack carries the worklists and approvals. Tableau shows the day-100 dashboard. Every agent action is logged so the acquirer can show an examiner who approved what.</p>
+<h2 id="tool-stack">Tool stack</h2>
+<table>
+<thead>
+<tr>
+<th>Tool (current name)</th>
+<th>Role in this play</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agentforce Financial Services for Insurance Brokerages</strong> (2026 name in Salesforce&#39;s datasheet; launched Oct 2024 as FSC for Insurance Brokerages, GA Feb 2025)</td>
+<td>System of record for the merged book: BOR Tracker, Producer Split Manager, Direct Bill Commission Processor, Expected Revenue Tracker, Policy Lifecycle Manager</td>
+<td>[2][3][4]</td>
+</tr>
+<tr>
+<td><strong>Agentforce 360 Platform / Agentforce Builder</strong></td>
+<td>Builds the six agents. Builder is a &quot;conversational development studio&quot;, and Agent Script sets guardrails. <em>Whether Prompt Builder still exists as a separate product is UNVERIFIED.</em></td>
+<td>[15]</td>
+</tr>
+<tr>
+<td><strong>Data 360</strong> (renamed from Data Cloud, Oct 2025)</td>
+<td>Stages the acquired book, resolves identities across the two agencies, grounds the agents</td>
+<td>[15][17]</td>
+</tr>
+<tr>
+<td><strong>MuleSoft Accelerator for Financial Services</strong> (v1.12)</td>
+<td>Use case 7, &quot;Unlock AMS Through Automation for Insurance Brokers&quot;: RPA pulls account and policy data from the AMS into FSC. It fits AMS instances with no usable API</td>
+<td>[14]</td>
+</tr>
+<tr>
+<td><strong>Salesforce Trust Layer</strong> (still called Einstein Trust Layer in the FAQ)</td>
+<td>Masks PII before LLM calls, zero data retention, toxicity checks, permission-aware grounding</td>
+<td>[18]</td>
+</tr>
+<tr>
+<td><strong>Slack</strong> (part of Agentforce 360)</td>
+<td>Approval queue and producer briefs</td>
+<td>[15]</td>
+</tr>
+<tr>
+<td><strong>Tableau Next</strong></td>
+<td>Day-100 revenue-at-risk dashboard</td>
+<td>[15]</td>
+</tr>
+<tr>
+<td><strong>Flex Credits</strong></td>
+<td>Pays for agent actions: $500 per 100,000 credits, 20 credits per action, so $0.10 per action</td>
+<td>[10]</td>
+</tr>
+<tr>
+<td><strong>Brokerage Credits</strong></td>
+<td>Consumed by Direct Bill Commission Processor, Policy Lifecycle Services and Invoicing. $10,000 per 1,000 credits</td>
+<td>[3][4]</td>
+</tr>
+<tr>
+<td><strong>Applied Epic for Salesforce</strong></td>
+<td>Applied&#39;s AppExchange app that syncs Epic with Salesforce. <em>I could not open Applied&#39;s pages (bot wall), so object list and current status are UNVERIFIED.</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Applied Epic SDK / APIs</strong></td>
+<td>Web-service SDK with REST and SOAP references and configurable endpoints. Production access needs an SDK-API license (<em>license detail UNVERIFIED</em>)</td>
+<td>[19]</td>
+</tr>
+<tr>
+<td><strong>Vertafore Orange Partner Program</strong></td>
+<td>Vertafore&#39;s vetted partner program, 60 partners as of Feb 2024, with &quot;API-backed integrations&quot;. Salesforce would need to join or partner to reach AMS360 and Sagitta. <em>Exact API names and terms UNVERIFIED.</em></td>
+<td>[13]</td>
+</tr>
+<tr>
+<td><strong>IVANS Download</strong></td>
+<td>Carriers push policy images and direct-bill commission statements into a certified AMS. That makes it the cleanest &quot;received&quot; side for reconciliation</td>
+<td>[20]</td>
+</tr>
+</tbody></table>
+<h2 id="what-production-needs">What production needs</h2>
+<ul>
+<li><strong>Integration.</strong> You need API access per AMS. Epic needs an SDK license. AMS360 goes through Vertafore&#39;s developer program. Older or niche AMS falls back to the MuleSoft RPA path [14]. You also need a mapping library from each AMS schema to Insurance Policy and Coverage, carrier code normalization, and producer identity matched by NPN across both agencies.</li>
+<li><strong>Security review.</strong> Brokers will ask for SOC 2 Type II and data residency. Salesforce&#39;s compliance portal says it holds &quot;a comprehensive set&quot; of attestations but doesn&#39;t list them publicly [21]. <em>SOC 2 scope for Agentforce and Data 360 is UNVERIFIED.</em> Brokers are &quot;Licensees&quot; under NAIC Insurance Data Security Model Law #668, which defines the term as any person licensed under the state&#39;s insurance laws. The law requires a written security program and oversight of third-party service providers [22]. 28 jurisdictions had adopted it as of Nov 3, 2026 [23].</li>
+<li><strong>Regulation.</strong><ul>
+<li>The <strong>NAIC AI Model Bulletin</strong>, adopted Dec 4, 2023, is addressed &quot;To: All Insurers&quot; and requires insurers to keep a written AIS Program that covers third-party AI systems [11].</li>
+<li>As of Nov 13, 2026, <strong>30 jurisdictions</strong> had adopted it, the latest being North Dakota (Oct 5, 2026) and South Carolina (Sep 24, 2026). California, Colorado and New York have their own rules [24].</li>
+<li><strong>Does it apply to brokers?</strong> Not directly. It binds insurers. But insurers must run due diligence on third parties and get audit rights [11], so carriers may push requirements down to brokers. <em>Whether any state applies it to producers is UNVERIFIED.</em></li>
+<li><strong>Licensing.</strong> Coverage advice must come from a licensed producer. That is why the cross-sell agent drafts and a human decides. <em>State statute citations UNVERIFIED.</em></li>
+<li><strong>GLBA.</strong> For insurance, GLBA privacy rules are enforced through state insurance regulators. <em>UNVERIFIED by me. Confirm with counsel.</em></li>
+</ul>
+</li>
+<li><strong>E&amp;O.</strong> The agents cut E&amp;O risk by surfacing hidden coverage and missed renewals [8]. But the acquirer&#39;s E&amp;O carrier should review the approval design. Agents only draft and flag. Humans send and bind.</li>
+<li><strong>Licensing and pricing.</strong> Per-user prices: Agentforce Industries add-on $175 per user per month, Agentforce User License $5 per user per month plus Flex Credits, Max Edition from $550 [10]. The brokerage product is &quot;included with all FSC Advanced and Max SKUs&quot;. No list price is shown [4].</li>
+<li><strong>Change management.</strong> Acquired staff were often promised independence [7]. Position this as &quot;protect your book,&quot; not &quot;new system.&quot; Retain the 2–3 people who know the book [8].</li>
+<li><strong>Data quality.</strong> Field-by-field review of the source AMS is the gating step [8]. The intake agent&#39;s quality report doubles as the go/no-go.</li>
+</ul>
+<h2 id="30-60-90-pilot">30/60/90 pilot (one acquirer, one closed deal)</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Work</th>
+<th>Owners</th>
+<th>Exit criteria</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Days 1–30</strong></td>
+<td>Pick one deal that closed in the last 60 days with Epic or AMS360. Get an AMS export. Run intake and revenue-at-risk read-only. Validate the worklist against the acquirer&#39;s own renewal list</td>
+<td>Salesforce FS product manager; SE; acquirer integration lead; SI partner</td>
+<td>≥95% of active policies loaded (proposed). Worklist reviewed by the acquirer, with no critical misses on a 50-account sample (proposed)</td>
+</tr>
+<tr>
+<td><strong>Days 31–60</strong></td>
+<td>Turn on Producer Transition and BOR agents with approvals in Slack. Connect IVANS-fed statements for 3 largest carriers</td>
+<td>Acquirer finance/comp lead; ops lead; Salesforce SE</td>
+<td>All departing-producer accounts have an approved split and owner. BOR drafts out for 100% of flagged accounts (proposed)</td>
+</tr>
+<tr>
+<td><strong>Days 61–90</strong></td>
+<td>Commission reconciliation on 2 statement cycles. Cross-sell briefs to producers. Day-100 dashboard. Write the AIS-style governance memo</td>
+<td>Controller; producers; Salesforce PM; acquirer compliance</td>
+<td>Variance list reconciled by controller. Acquirer signs intent to use on next deal (proposed go/no-go)</td>
+</tr>
+</tbody></table>
+<h2 id="success-metrics">Success metrics (all targets proposed)</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Metric</th>
+<th>How measured</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Leading</td>
+<td>Time from close to first revenue-at-risk list</td>
+<td>Deal close date vs first worklist timestamp</td>
+<td>≤5 business days (today: UNVERIFIED baseline)</td>
+</tr>
+<tr>
+<td>Leading</td>
+<td>Policy load completeness</td>
+<td>Loaded active policies / AMS active policy count</td>
+<td>≥95%</td>
+</tr>
+<tr>
+<td>Leading</td>
+<td>Approval turnaround on split reassignments</td>
+<td>Slack approval logs</td>
+<td>Median ≤2 business days</td>
+</tr>
+<tr>
+<td>Leading</td>
+<td>Share of 120-day renewals with a named owner</td>
+<td>Worklist records with owner / total</td>
+<td>100% by day 10</td>
+</tr>
+<tr>
+<td>Lagging</td>
+<td>Retention of acquired-book revenue at day 100 and 12 months</td>
+<td>Commission revenue on acquired policies vs pre-close baseline</td>
+<td>+2 points vs the acquirer&#39;s last comparable deal</td>
+</tr>
+<tr>
+<td>Lagging</td>
+<td>Commission variance recovered</td>
+<td>Dollars recovered after disputes / total flagged variance</td>
+<td>≥50% of flagged variance by day 100</td>
+</tr>
+<tr>
+<td>Lagging</td>
+<td>Expansion</td>
+<td>Acquirer applies the play to its next deals</td>
+<td>3 more deals in 6 months</td>
+</tr>
+</tbody></table>
+<h2 id="porters-five-forces">Porter&#39;s Five Forces (post-acquisition integration tooling for brokers)</h2><div class="forces"><div class="force m"><b>Rivalry</b><div class="meter"><i></i><i></i><i></i></div><span>Medium</span></div><div class="force h"><b>New entrants</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div><div class="force h"><b>Substitutes</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div><div class="force h"><b>Buyer power</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div><div class="force h"><b>Supplier power</b><div class="meter"><i></i><i></i><i></i></div><span>High</span></div></div>
+<ul>
+<li><strong>Rivalry: Medium.</strong> No one sells &quot;day-one revenue at risk&quot; as a product that I found. But AMS vendors, integration BPOs such as the firm quoted in [8], and licensing tools such as AgentSync [9] each cover a slice. Most acquirers run integration with in-house teams and spreadsheets.</li>
+<li><strong>New entrants: High.</strong> The workflow is narrow and data-bound. AI startups can build a thin layer on an AMS export quickly. Salesforce&#39;s edge is the existing BOR, split and commission objects [3], which an entrant would have to rebuild.</li>
+<li><strong>Substitutes: High.</strong> Substitutes include integration consultants, the AMS vendor&#39;s own conversion services, simply moving everyone onto the parent&#39;s Epic instance, and doing nothing while the deal team works from a renewal report. ALKEME&#39;s view that data and SOPs come first [7] cuts both ways. It supports this play, but it can also argue for a plain AMS consolidation first.</li>
+<li><strong>Buyer power: High.</strong> PE and hybrid buyers made 73% of deals, and four buyers made 28% [6]. Buyers number about 95 [6]. Each is sophisticated, runs many integrations and will negotiate enterprise terms.</li>
+<li><strong>Supplier power: High.</strong> Applied and Vertafore control access to the book. Epic needs a licensed SDK [19], Vertafore gates access through its partner program [13], and MuleSoft resorts to RPA where APIs are missing [14]. Either vendor can slow the play by pricing or restricting API access. A formal partnership is a precondition, not a nice-to-have.</li>
+</ul>
+<h2 id="business-case-sizing">Business case sizing (math shown; &quot;A&quot; marks an assumption)</h2>
+<ol>
+<li>Deals per year: <strong>695</strong> (2025, OPTIS [5][6]). H1 2026 ran at 292 [7], about 584 annualized. Use 600–700.</li>
+<li>Average annual revenue of an acquired agency: <strong>A1 = $2.0M</strong>. <em>No source found. Most of the roughly 37,000 independent agencies [12] are small. Replace with OPTIS or MarshBerry data.</em></li>
+<li>Revenue changing hands per year: 695 × $2.0M = <strong>$1.39B</strong>.</li>
+<li>Share renewing within 120 days if renewals are spread evenly: 120/365 = <strong>32.9%</strong>, or $457M.</li>
+<li>Share of that at real risk (departing producer, BOR, missed renewal): <strong>A2 = 10%</strong> gives <strong>about $46M per year</strong> of revenue at risk in the first 120 days across the market.</li>
+<li>Salesforce revenue, seats: <strong>A3 = 12 users</strong> per acquired agency × 695 × $175/month (Industries add-on [10]) × 12 = <strong>$17.5M ARR</strong> if every acquired agency were seated. A realistic 20% share (A4) gives <strong>$3.5M</strong>.</li>
+<li>Salesforce revenue, consumption: <strong>A5 = 1,500 policies</strong> per agency × <strong>A6 = 10 agent actions</strong> per policy over 100 days × $0.10 = <strong>$1,500 per deal</strong> in Flex Credits. Brokerage Credits for commission processing would add to this. <em>Per-statement credit use is UNVERIFIED.</em></li>
+</ol>
+<p><strong>Takeaway.</strong> Consumption revenue per deal is small. The money is in seats and in landing FSC Advanced or Max at the 95 buyers. Each pilot proves revenue saved on one deal and unlocks the platform for every future deal that buyer makes.</p>
+<h2 id="top-5-risks-and-mitigations">Top 5 risks and mitigations</h2>
+<ol>
+<li><strong>AMS vendors restrict data access.</strong> Mitigation: partner formally with Applied (Epic for Salesforce, SDK) and join Vertafore&#39;s Orange program. Keep the MuleSoft RPA plus CSV path as fallback [13][14][19].</li>
+<li><strong>Wrong numbers erode trust</strong>, for example a renewal flagged that already moved. Mitigation: read-only first 30 days. Every flag links to the source AMS record. Validate on a sample before turning on approvals.</li>
+<li><strong>Unlicensed advice or an E&amp;O event from an agent output.</strong> Mitigation: agents only draft. Licensed producers send. Approvals are logged. The acquirer&#39;s E&amp;O carrier reviews the design.</li>
+<li><strong>Carrier-side AI governance pushes down to brokers</strong> [11][24]. Mitigation: ship a ready-made AI governance pack covering inventory, data lineage, audit log and Trust Layer controls [18].</li>
+<li><strong>The acquirer prefers to consolidate on its AMS first</strong> [7]. Mitigation: position the play as the 100-day bridge that runs before and during AMS conversion, not instead of it.</li>
+</ol>
+<h2 id="three-live-computations-for-the-demo">Three live computations for the demo</h2>
+<ol>
+<li><strong>Revenue at risk, next 120 days.</strong>
+<code>RaR120 = Σ policies where 0 ≤ (renewal_date − today) ≤ 120 of (annual_commission × risk_weight)</code>.
+The proposed risk weight is 1.0 if the producer is departing or BOR is not confirmed, 0.5 if the carrier has not been notified, and 0.2 otherwise. Show a total and a ranked list.</li>
+<li><strong>Commission variance by carrier.</strong>
+<code>Variance_c = Σ expected_commission(c, period) − Σ received_commission(c, period)</code>, flagged when <code>|Variance_c| / expected &gt; 5%</code> (proposed threshold). Expected comes from Expected Revenue Tracker logic. Received comes from Direct Bill Commission Processor statement lines.</li>
+<li><strong>Departing-producer exposure.</strong>
+<code>Exposure_p = Σ annual_commission of accounts where producer_split(p) &gt; 0</code>, with <code>% of book = Exposure_p / total acquired commission</code>. Show what share of each producer&#39;s book is reassigned and approved.</li>
+</ol>
+<h2 id="sources" class="sources">Sources (all opened Dec 4, 2026)</h2>
+<ol start="2">
+<li>Salesforce News, &quot;Financial Services Cloud for Insurance Brokerages,&quot; Oct 15, 2024. <a href="https://www.salesforce.com/news/stories/financial-services-cloud-for-insurance-brokerages/">https://www.salesforce.com/news/stories/financial-services-cloud-for-insurance-brokerages/</a></li>
+<li>Salesforce, Agentforce Financial Services for Insurance Brokerages datasheet (PDF created Apr 9, 2026). <a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/Industry%20-%20Financial%20Services/Agentforce-Financial-Services-for-Insurance-Brokerages-Datasheet.pdf">https://www.salesforce.com/en-us/wp-content/uploads/sites/4/Industry%20-%20Financial%20Services/Agentforce-Financial-Services-for-Insurance-Brokerages-Datasheet.pdf</a></li>
+<li>Salesforce, insurance brokerage product page and pricing page (undated). <a href="https://www.salesforce.com/financial-services/insurance-brokerage-management-software/">https://www.salesforce.com/financial-services/insurance-brokerage-management-software/</a> ; <a href="https://www.salesforce.com/financial-services/pricing/insurance-brokerage-pricing/">https://www.salesforce.com/financial-services/pricing/insurance-brokerage-pricing/</a></li>
+<li>Insurance Journal, &quot;Pace of Insurance M&amp;A Lagged in 2025,&quot; Jan 22, 2026. <a href="https://www.insurancejournal.com/news/national/2026/01/21/855124.htm">https://www.insurancejournal.com/news/national/2026/01/21/855124.htm</a></li>
+<li>Insurance Business, &quot;Insurance agency M&amp;A volume dips 12% as buyer pool shrinks,&quot; Jan 23, 2026. <a href="https://www.insurancebusinessmag.com/us/news/mergers-acquisitions/insurance-agency-manda-volume-dips-12-as-buyer-pool-shrinks-562950.aspx">https://www.insurancebusinessmag.com/us/news/mergers-acquisitions/insurance-agency-manda-volume-dips-12-as-buyer-pool-shrinks-562950.aspx</a></li>
+<li>Insurance Business, &quot;AI putting brokerage integration strategies to the test: ALKEME CEO,&quot; Sep 3, 2026. <a href="https://www.insurancebusinessmag.com/us/news/mergers-acquisitions/ai-putting-brokerage-integration-strategies-to-the-test-alkeme-ceo-588524.aspx">https://www.insurancebusinessmag.com/us/news/mergers-acquisitions/ai-putting-brokerage-integration-strategies-to-the-test-alkeme-ceo-588524.aspx</a></li>
+<li>Insurance Business, &quot;Bought a brokerage? The punch you don&#39;t see coming,&quot; Nov 5, 2026. <a href="https://www.insurancebusinessmag.com/us/news/technology/bought-a-brokerage-the-punch-you-dont-see-coming-596332.aspx">https://www.insurancebusinessmag.com/us/news/technology/bought-a-brokerage-the-punch-you-dont-see-coming-596332.aspx</a></li>
+<li>Insurance Journal (AgentSync partner perspective), Jul 29, 2025. <a href="https://www.insurancejournal.com/perspectives/agentsync/5-reasons-to-centralize-your-compliance-and-producer-management-after-an-acquisition.htm">https://www.insurancejournal.com/perspectives/agentsync/5-reasons-to-centralize-your-compliance-and-producer-management-after-an-acquisition.htm</a></li>
+<li>Salesforce, Agentforce pricing (undated, accessed Dec 4, 2026). <a href="https://www.salesforce.com/agentforce/pricing/">https://www.salesforce.com/agentforce/pricing/</a></li>
+<li>NAIC Model Bulletin: Use of AI Systems by Insurers, adopted Dec 4, 2023. <a href="https://content.naic.org/sites/default/files/cmte-h-big-data-artificial-intelligence-wg-ai-model-bulletin.pdf.pdf">https://content.naic.org/sites/default/files/cmte-h-big-data-artificial-intelligence-wg-ai-model-bulletin.pdf.pdf</a></li>
+<li>Insurance Journal, 2026 Agency Universe Study coverage, Sep 24, 2026. <a href="https://www.insurancejournal.com/news/national/2026/09/24/886639.htm">https://www.insurancejournal.com/news/national/2026/09/24/886639.htm</a></li>
+<li>Vertafore, &quot;Expanded Orange Partner Program…,&quot; Feb 14, 2024. <a href="https://www.vertafore.com/resources/press-releases/expanded-orange-partner-program-empowers-insurance-distribution-premier">https://www.vertafore.com/resources/press-releases/expanded-orange-partner-program-empowers-insurance-distribution-premier</a></li>
+<li>MuleSoft Accelerator for Financial Services v1.12 docs and RPA setup guide. <a href="https://docs.mulesoft.com/financial-services/latest/">https://docs.mulesoft.com/financial-services/latest/</a> ; <a href="https://docs.mulesoft.com/financial-services/latest/rpa-setup-guide">https://docs.mulesoft.com/financial-services/latest/rpa-setup-guide</a></li>
+<li>Salesforce press release, &quot;Welcome to the Agentic Enterprise: With Agentforce 360…,&quot; Oct 13, 2025. <a href="https://investor.salesforce.com/news/news-details/2025/Welcome-to-the-Agentic-Enterprise-With-Agentforce-360-Salesforce-Elevates-Human-Potential-in-the-Age-of-AI/default.aspx">https://investor.salesforce.com/news/news-details/2025/Welcome-to-the-Agentic-Enterprise-With-Agentforce-360-Salesforce-Elevates-Human-Potential-in-the-Age-of-AI/default.aspx</a></li>
+<li>Trailhead, &quot;Manage Products and Policies&quot; (Insurance Brokerage for FSC). <a href="https://trailhead.salesforce.com/content/learn/modules/insurance-brokerage-for-financial-services-cloud/manage-products-and-policies">https://trailhead.salesforce.com/content/learn/modules/insurance-brokerage-for-financial-services-cloud/manage-products-and-policies</a></li>
+<li>Salesforce Ben, &quot;Data Cloud renamed to Data 360,&quot; Oct 13, 2025. <a href="https://www.salesforceben.com/salesforce-data-cloud-renamed-to-data-360-as-part-of-agentforce-360/">https://www.salesforceben.com/salesforce-data-cloud-renamed-to-data-360-as-part-of-agentforce-360/</a></li>
+<li>Salesforce, Trusted AI / Trust Layer page. <a href="https://www.salesforce.com/artificial-intelligence/trusted-ai/">https://www.salesforce.com/artificial-intelligence/trusted-ai/</a></li>
+<li>Applied Systems, Epic SDK help (2022.2). <a href="https://help.appliedsystems.com/Help/EpicSDK/2022.2/html/a6a401e0-c446-4f0b-9ec0-849703be5562.htm">https://help.appliedsystems.com/Help/EpicSDK/2022.2/html/a6a401e0-c446-4f0b-9ec0-849703be5562.htm</a></li>
+<li>EMPLOYERS, IVANS Download FAQ. <a href="https://www.employers.com/insurance-agents/ivans-faq/">https://www.employers.com/insurance-agents/ivans-faq/</a></li>
+<li>Salesforce compliance portal. <a href="https://compliance.salesforce.com/en">https://compliance.salesforce.com/en</a></li>
+<li>NAIC Insurance Data Security Model Law #668 (2017). <a href="https://content.naic.org/sites/default/files/model-law-668.pdf">https://content.naic.org/sites/default/files/model-law-668.pdf</a></li>
+<li>NAIC, Model #668 adoption map, status as of Nov 3, 2026. <a href="https://content.naic.org/sites/default/files/legal-adoption-map-668-idsm.pdf">https://content.naic.org/sites/default/files/legal-adoption-map-668-idsm.pdf</a></li>
+<li>NAIC, AI Model Bulletin adoption map, status as of Nov 13, 2026. <a href="https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf">https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf</a></li>
+</ol>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Concept work by Aayan Rehman with fictional sample data. Every company, client and carrier in the demos is made up. Not affiliated with or endorsed by Salesforce. Figures marked "assumption" or "proposed" are mine; everything else links to its source.</p>
+</div></footer>
+<script>addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+<script>
+const links=[...document.querySelectorAll('.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(h=>io.observe(h));
+</script>
+</body></html>
