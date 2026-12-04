@@ -267,6 +267,7 @@ async function run() {
   renderQueue(true);
   for (const tr of document.querySelectorAll('#q tr.row')) { await sleep(110); tr.classList.add('in'); }
   await sleep(1200); if (!alive()) return;
+  if (innerWidth < 900) { $('aLive').classList.remove('on'); $('aLiveT').textContent = 'Tap any account'; return; } // drawer is full-screen on phones; let the person open it
   const top = document.querySelector('#q tr.row'); await clickWith(top, my); if (!alive()) return;
   $('aStatus').innerHTML = `<b>${cur.name}</b>: the agents propose ${actions(cur).length} actions. A person approves them.`;
   await sleep(1800); if (!alive()) return;
