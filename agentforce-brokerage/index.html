@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Renewal-prep agent for insurance brokers | Aayan Rehman</title>
+<meta name="description" content="A working concept: an AI agent drafts a commercial insurance renewal brief, and a live accuracy check catches its mistakes before a producer sees it.">
+<meta name="author" content="Aayan Rehman">
+<link rel="canonical" href="https://aayanrehman.com/agentforce-brokerage/">
+<meta property="og:title" content="A renewal brief in 13 seconds, checked before anyone trusts it">
+<meta property="og:description" content="Concept demo by Aayan Rehman: an AI renewal-prep agent for commercial insurance brokers, with a live accuracy check.">
+<meta property="og:url" content="https://aayanrehman.com/agentforce-brokerage/">
+<meta property="og:image" content="https://aayanrehman.com/og.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#04222A; --deep:#073039; --lagoon:#014D5D; --tide:#286675;
+  --cyan:#22C3C9; --foam:#EEF4F3; --paper:#F7FAF9; --ink:#0E2A31; --ink-2:#4A6168;
+  --mist:#A7BCC1; --hair:rgba(238,244,243,.13); --amber:#E3A13A; --amber-ink:#8A5A0B;
+  --ok:#0F8A8F; --sans:"Hanken Grotesk",system-ui,sans-serif; --serif:"Newsreader",Georgia,serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--abyss);color:var(--foam);font:17px/1.55 var(--sans)}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+header.top a{color:var(--mist);text-decoration:none;font-size:15px}
+header.top a:hover{color:var(--foam)}
+
+/* hero */
+.hero{padding:40px 0 36px;max-width:820px}
+.hero h1{font:400 clamp(38px,5.4vw,64px)/1.04 var(--serif);letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance}
+.hero p{color:var(--mist);font-size:19px;max-width:640px;margin:0 0 28px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:600 16px var(--sans);border-radius:999px;padding:13px 22px;cursor:pointer;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn-main{background:var(--cyan);color:var(--abyss)}
+.btn-main:hover{background:#4fd6db}
+.btn-quiet{background:transparent;color:var(--foam);border-color:var(--hair)}
+.btn-quiet:hover{border-color:var(--mist)}
+button:disabled{opacity:.45;cursor:default}
+.status{color:var(--mist);font-size:15px;min-height:1.5em}
+.status b{color:var(--foam);font-weight:600}
+
+/* stage */
+.stage{display:grid;grid-template-columns:300px 1fr;gap:28px;margin:28px 0 80px;align-items:start}
+.file h2,.check h2{font:600 15px var(--sans);color:var(--mist);margin:0 0 12px}
+.file ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--hair)}
+.src{position:relative;padding:10px 0 10px 22px}
+.src::before{content:"";position:absolute;left:-5px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--abyss);border:1px solid var(--tide);transition:all .3s}
+.src.reading::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px rgba(227,161,58,.2)}
+.src.read::before{background:var(--cyan);border-color:var(--cyan)}
+.src button{all:unset;cursor:pointer;display:block;width:100%}
+.src .name{font-weight:600;font-size:15.5px;color:var(--foam)}
+.src .from{font-size:13.5px;color:var(--mist)}
+.src:not(.read):not(.reading) .name{color:var(--mist)}
+.src pre{white-space:pre-wrap;font:13px/1.5 var(--sans);color:var(--mist);background:var(--deep);border-radius:8px;padding:10px 12px;margin:8px 0 0;display:none}
+.src.open pre{display:block}
+.file .hint{font-size:13.5px;color:var(--mist);margin:14px 0 0 22px}
+
+/* the brief: a paper document */
+.doc{background:var(--paper);color:var(--ink);border-radius:6px;padding:40px 48px 44px;min-height:520px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.doc .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid #d5e0df;padding-bottom:14px;margin-bottom:22px}
+.doc .empty{color:var(--ink-2);font:italic 20px/1.5 var(--serif);padding:80px 0;text-align:center}
+.doc h3{font:600 14.5px var(--sans);color:var(--lagoon);margin:26px 0 8px}
+.doc .headline{font:400 25px/1.32 var(--serif);margin:0;max-width:62ch}
+.doc ul{margin:0;padding-left:20px}
+.doc li{margin:5px 0;max-width:75ch}
+.doc li.flag{list-style:none;margin-left:-20px;padding:10px 14px;border-radius:6px;background:#fbf3e4;border-left:3px solid var(--amber)}
+.doc li.flag.medium{background:#eef4f3;border-left-color:var(--tide)}
+.doc li.flag em{font-style:normal;font-weight:600}
+.item{opacity:0;transition:opacity .35s}
+.item.in{opacity:1}
+.fig{border-radius:3px;padding:0 2px;transition:background .3s,box-shadow .3s}
+.fig.ok{box-shadow:inset 0 -2px 0 var(--cyan)}
+.fig.derived{box-shadow:inset 0 -2px 0 var(--tide)}
+.fig.bad{background:#fde7c4;box-shadow:0 0 0 2px var(--amber);color:var(--amber-ink);font-weight:600}
+.fig.fixed{background:#d7f1f1;box-shadow:0 0 0 2px var(--ok)}
+.stamp{position:absolute;right:28px;top:72px;transform:rotate(-6deg);border:2px solid var(--ok);color:var(--ok);font:600 15px/1.3 var(--sans);padding:8px 14px;border-radius:6px;background:rgba(247,250,249,.92);opacity:0;transition:opacity .4s, transform .4s}
+.stamp.show{opacity:1;transform:rotate(-6deg) scale(1)}
+
+/* the check */
+.check{grid-column:2;background:var(--deep);border:1px solid var(--hair);border-radius:6px;padding:24px 26px;display:none}
+.check.show{display:block}
+.check p{margin:0 0 14px;color:var(--mist);font-size:15.5px}
+.check table{width:100%;border-collapse:collapse;font-size:14.5px}
+.check th{text-align:left;font-weight:600;color:var(--mist);padding:6px 8px;border-bottom:1px solid var(--hair)}
+.check td{padding:7px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+.check td:first-child{white-space:nowrap;font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.ok{background:rgba(34,195,201,.16);color:var(--cyan)}
+.pill.derived{background:rgba(40,102,117,.45);color:var(--foam)}
+.pill.bad{background:rgba(227,161,58,.2);color:var(--amber)}
+.pill.fixed{background:rgba(34,195,201,.16);color:var(--cyan)}
+.tablebox{max-height:330px;overflow:auto;margin-bottom:18px}
+.alert{background:rgba(227,161,58,.12);border:1px solid rgba(227,161,58,.45);border-radius:6px;padding:14px 16px;margin:0 0 16px;color:var(--foam);display:none}
+.alert.show{display:block}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:6px;overflow:hidden;margin-top:18px}
+.score div{background:var(--deep);padding:14px 16px}
+.score b{display:block;font:400 30px/1.1 var(--serif);color:var(--foam)}
+.score span{font-size:13.5px;color:var(--mist)}
+
+/* story sections */
+.story{border-top:1px solid var(--hair);padding:64px 0;display:grid;grid-template-columns:300px 1fr;gap:28px}
+.story h2{font:400 32px/1.15 var(--serif);margin:0}
+.story .body{max-width:68ch}
+.story p{margin:0 0 14px}
+.story .muted{color:var(--mist)}
+.blockers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.blockers h3{font:600 17px var(--sans);margin:0 0 6px}
+.blockers p{color:var(--mist);font-size:15.5px}
+.weeks{list-style:none;margin:8px 0 0;padding:0;counter-reset:w}
+.weeks li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.weeks li span{font:400 22px var(--serif);color:var(--cyan)}
+.weeks li b{display:block;font-weight:600}
+.weeks li p{margin:2px 0 0;color:var(--mist);font-size:15.5px}
+footer{border-top:1px solid var(--hair);padding:32px 0 56px;color:var(--mist);font-size:14px}
+footer p{max-width:75ch;margin:0 0 8px}
+
+@media (max-width:900px){
+  .stage,.story{grid-template-columns:1fr}
+  .check{grid-column:1}
+  .blockers{grid-template-columns:1fr}
+  .doc{padding:28px 22px 32px}
+  .score{grid-template-columns:repeat(2,1fr)}
+  .stamp{top:58px;right:14px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">Aayan Rehman</a>
+  <a href="#pilot">The 30-day pilot</a>
+</header>
+
+<section class="hero">
+  <h1>A renewal brief in 13 seconds, checked before anyone trusts it.</h1>
+  <p>An AI agent reads a commercial insurance account and drafts the brief an account manager hands to the producer. Then a second check, running live in your browser, tests every figure against the source data. Press run and watch what it catches.</p>
+  <div class="controls">
+    <button class="btn-main" id="run">Run the agent</button>
+    <button class="btn-quiet" id="skip" disabled>Skip to the check</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+</section>
+
+<section class="stage" aria-label="Agent demo">
+  <aside class="file">
+    <h2>Renewal file for Harbor Line Mechanical</h2>
+    <ol id="sources"></ol>
+    <p class="hint">Click any source to see the raw data the agent read.</p>
+  </aside>
+
+  <article class="doc" id="doc" aria-live="polite">
+    <div class="meta"><span>Renewal brief, for Dana Whitfield (producer)</span><span id="docmeta">Prepared by the renewal agent</span></div>
+    <div id="brief"><p class="empty">The brief will be written here.</p></div>
+    <div class="stamp" id="stamp">Approved by Marcus Chen<br>Sent to producer</div>
+  </article>
+
+  <section class="check" id="check" aria-live="polite">
+    <h2>Accuracy check</h2>
+    <p>Every dollar figure and date in the brief is tested against the renewal file. This part is not a recording: it runs in your browser right now.</p>
+    <div class="alert" id="alert"></div>
+    <div class="tablebox"><table><thead><tr><th>Figure</th><th>Result</th><th>Where it comes from</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="controls">
+      <button class="btn-main" id="fix" disabled>Correct the flagged figure</button>
+      <button class="btn-quiet" id="approve" disabled>Approve and send to producer</button>
+    </div>
+    <div class="score" id="score"></div>
+  </section>
+</section>
+
+<section class="story">
+  <h2>Why brokers need the check, not just the agent</h2>
+  <div class="body">
+    <p>65% of insurance agents already use AI on their own, but only 14% of agencies have formally put in a tool (<a href="https://www.insurancebusinessmag.com/us/news/technology/agents-are-using-ai--their-agencies-mostly-arent--why-593372.aspx">Liberty Mutual study, 2026</a>). The gap isn't the model. It's trust, data and process.</p>
+    <div class="blockers">
+      <div><h3>The data lives in the AMS</h3><p>Policies, loss runs and carrier mail sit in the agency management system. An agent that can't read them writes generic briefs.</p></div>
+      <div><h3>A wrong number is E&amp;O exposure</h3><p>One bad limit or premium in front of a client, and nobody uses the tool again. So every figure gets checked and a person approves.</p></div>
+      <div><h3>Every acquisition adds a system</h3><p>Brokers bought 695 agencies in 2025 (<a href="https://www.insurancejournal.com/news/national/2026/01/21/855124.htm">OPTIS</a>). A pilot has to work on one office's data as it is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="pilot">
+  <h2>The 30-day pilot</h2>
+  <div class="body">
+    <p class="muted">One office of a large broker already on Salesforce, one task, eight account managers. The AMS integration is a prerequisite, so the pilot only grants read access.</p>
+    <ol class="weeks">
+      <li><span>Week 1</span><div><b>Baseline and rules</b><p>Time 20 renewals done by hand. Write a one-page AI rule: read-only data, a person approves every brief.</p></div></li>
+      <li><span>Week 2</span><div><b>Test on past renewals</b><p>The agent drafts briefs for 20 finished renewals. Compare them with what was actually sent.</p></div></li>
+      <li><span>Week 3</span><div><b>Live, with a person approving</b><p>Account managers approve, edit or reject each draft. Every edit is logged.</p></div></li>
+      <li><span>Week 4</span><div><b>Measure and decide</b><p>Zero material errors, at least 30% less prep time, and 6 of 8 still using it unprompted. Hit those and roll out to a second office.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="story">
+  <h2>Who built this</h2>
+  <div class="body">
+    <p>I'm Aayan Rehman, an economics student at UConn with an Associate in General Insurance (AINS). At Voya Financial I built 22 AI agents for 5 retirement sales teams. The fund-mapping agent cut a 45-minute task to about 12 minutes for 20 internal wholesalers, and I learned that adoption depends on trust in the output. This demo is that lesson applied to insurance brokerage.</p>
+    <p><a href="https://www.linkedin.com/in/aayanurrehman">LinkedIn</a></p>
+  </div>
+</section>
+
+<footer>
+  <p>Concept demo with fictional sample data. Harbor Line Mechanical, Granite Mutual and Keystone Specialty are made up. Not affiliated with or endorsed by Salesforce.</p>
+  <p id="foot"></p>
+</footer>
+</div>
+
+<script src="recording.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const parseMoney = s => Number(s.replace(/[$,]/g, ''));
+let brief = JSON.parse(JSON.stringify(BRIEF));
+let skipping = false, running = false, fixedValue = null;
+
+/* ---------- the renewal file (what the agent reads) ---------- */
+const P = DATA.ams_policies, L = DATA.loss_runs, X = DATA.updated_exposures;
+const SOURCES = [
+  {name: 'Renewal opportunity', from: 'Salesforce', raw: DATA.salesforce, log: 'Opening the renewal opportunity in Salesforce'},
+  {name: '4 policies in force', from: 'Agency management system', raw: P, log: 'Reading 4 policies from the AMS'},
+  {name: '3 claims on the loss runs', from: 'Agency management system', raw: L, log: 'Reading loss runs'},
+  {name: 'Updated exposures', from: 'Client submission', raw: X, log: 'Comparing this year\'s exposures with last year\'s'},
+  {name: 'Email from the client CFO', from: 'Filed email, Nov 18', raw: DATA.emails[0], log: 'Reading filed email from the client'},
+  {name: 'Email from the auto underwriter', from: 'Filed email, Nov 25', raw: DATA.emails[1], log: 'Reading filed email from the carrier'},
+];
+const pretty = o => JSON.stringify(o, null, 2).replace(/[{}\[\]"]/g, '').replace(/^\s*\n/gm, '').replace(/,\n/g, '\n').trim();
+$('sources').innerHTML = SOURCES.map((s, i) =>
+  `<li class="src" id="src${i}"><button aria-expanded="false"><span class="name">${s.name}</span><br><span class="from">${s.from}</span></button><pre>${pretty(s.raw)}</pre></li>`).join('');
+document.querySelectorAll('.src button').forEach(b => b.addEventListener('click', () => {
+  const li = b.parentElement; li.classList.toggle('open'); b.setAttribute('aria-expanded', li.classList.contains('open'));
+}));
+
+/* ---------- what the check knows: source facts and allowed arithmetic ---------- */
+const known = new Map();   // value -> where it comes from
+const add = (v, where) => { if (!known.has(v)) known.set(v, where); };
+P.forEach(p => {
+  add(p.premium, `${p.line} premium, policy ${p.policy}`);
+  (p.limits.match(/\$[\d,]+/g) || []).forEach(m => add(parseMoney(m), `${p.line} limit, policy ${p.policy}`));
+});
+L.forEach(c => { add(c.paid, `Paid on the ${c.date} claim`); if (c.reserve) add(c.reserve, `Reserve on the ${c.date} claim`); });
+add(X.payroll_prior, 'Last year\'s payroll'); add(X.payroll_new, 'Updated payroll');
+add(X.revenue_prior, 'Last year\'s revenue'); add(X.revenue_new, 'Updated revenue');
+DATA.emails.forEach(e => (e.summary.match(/\$[\d,]+/g) || []).forEach(m => add(parseMoney(m), `${e.from} email, ${e.date}`)));
+const auto = P.find(p => p.line === 'Commercial Auto');
+const total = P.reduce((s, p) => s + p.premium, 0);
+const derived = new Map([
+  [total, 'Sum of the 4 AMS premiums'],
+  [Math.round(auto.premium * .06), `6% of the ${money(auto.premium)} auto premium (underwriter email)`],
+  [Math.round(auto.premium * .08), `8% of the ${money(auto.premium)} auto premium (underwriter email)`],
+]);
+const dates = new Set(JSON.stringify(DATA).match(/\d{4}-\d{2}-\d{2}/g));
+const FIG = /\$[\d,]+(?:\.\d+)?|\b\d{4}-\d{2}-\d{2}\b/g;
+
+function judge(f) {
+  if (f.startsWith('$')) {
+    const v = parseMoney(f);
+    if (fixedValue === v) return {cls: 'fixed', label: 'Corrected', where: derived.get(v)};
+    if (known.has(v)) return {cls: 'ok', label: 'Matches source', where: known.get(v)};
+    if (derived.has(v)) return {cls: 'derived', label: 'Arithmetic checks', where: derived.get(v)};
+    for (const [dv, why] of derived) if (Math.abs(dv - v) / dv < .02)
+      return {cls: 'bad', label: 'Wrong', where: `${why} is ${money(dv)}, not ${f}`, fix: dv};
+    return {cls: 'bad', label: 'Not in the file', where: 'No source supports this figure'};
+  }
+  return dates.has(f) ? {cls: 'ok', label: 'Matches source', where: 'Date in the renewal file'} : {cls: 'bad', label: 'Not in the file', where: 'No source has this date'};
+}
+const mark = t => t.replace(FIG, f => `<span class="fig" data-f="${f}">${f}</span>`);
+
+/* ---------- rendering the brief ---------- */
+const SECTIONS = [['snapshot', 'Snapshot'], ['changes', 'What changed since last year'], ['losses', 'Losses'], ['flags', 'Flags'], ['actions', 'Before the meeting'], ['questions', 'Questions for the client'], ['cross_sell', 'Cross-sell']];
+function renderBrief() {
+  let h = `<p class="headline item">${mark(brief.headline)}</p>`;
+  for (const [k, title] of SECTIONS) {
+    h += `<h3 class="item">${title}</h3><ul>`;
+    for (const it of brief[k]) h += typeof it === 'string'
+      ? `<li class="item">${mark(it)}</li>`
+      : `<li class="item flag ${it.severity}"><em>${it.severity === 'high' ? 'High' : 'Medium'}:</em> ${mark(it.text)}</li>`;
+    h += '</ul>';
+  }
+  $('brief').innerHTML = h;
+}
+const wait = ms => new Promise(r => setTimeout(r, skipping || reduce ? 0 : ms));
+const say = (html) => { $('status').innerHTML = html; };
+
+async function run() {
+  if (running) return;
+  running = true; skipping = false; fixedValue = null;
+  brief = JSON.parse(JSON.stringify(BRIEF));
+  $('run').disabled = true; $('skip').disabled = false;
+  $('check').classList.remove('show'); $('stamp').classList.remove('show');
+  $('alert').classList.remove('show'); $('rows').innerHTML = ''; $('score').innerHTML = '';
+  document.querySelectorAll('.src').forEach(s => s.classList.remove('reading', 'read'));
+  $('brief').innerHTML = '<p class="empty">Reading the renewal file.</p>';
+
+  for (let i = 0; i < SOURCES.length; i++) {
+    const s = $('src' + i); s.classList.add('reading'); say(`<b>${SOURCES[i].log}</b>`);
+    await wait(900); s.classList.replace('reading', 'read');
+  }
+  say(`<b>Drafting the brief</b> with ${META.model.replace('claude-', 'Claude ').replace(/-(\d+)-(\d+)$/, ' $1.$2').replace('haiku', 'Haiku')}`);
+  renderBrief();
+  for (const el of document.querySelectorAll('#brief .item')) { await wait(130); el.classList.add('in'); }
+  document.querySelectorAll('#brief .item').forEach(el => el.classList.add('in'));
+  $('docmeta').textContent = `Drafted in ${(META.duration_ms / 1000).toFixed(1)} s`;
+  await wait(500);
+  await check();
+  running = false; $('run').disabled = false; $('run').textContent = 'Run it again'; $('skip').disabled = true;
+}
+
+async function check() {
+  say('<b>Checking every figure</b> against the renewal file');
+  $('check').classList.add('show');
+  const seen = new Map();
+  document.querySelectorAll('#brief .fig').forEach(el => { const f = el.dataset.f; if (!seen.has(f)) seen.set(f, judge(f)); });
+  $('rows').innerHTML = '';
+  let bad = 0;
+  for (const [f, r] of seen) {
+    document.querySelectorAll(`#brief .fig[data-f="${f}"]`).forEach(el => el.className = 'fig ' + r.cls);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${f}</td><td><span class="pill ${r.cls}">${r.label}</span></td><td>${r.where}</td>`;
+    if (r.cls === 'bad') { bad++; $('rows').prepend(tr); } else $('rows').append(tr);
+    await wait(60);
+  }
+  const wrong = [...seen].filter(([, r]) => r.cls === 'bad');
+  if (wrong.length) {
+    const [f, r] = wrong[0];
+    $('alert').innerHTML = `<b>Caught before the producer saw it.</b> The brief says total expiring premium is ${f}. ${r.where}.`;
+    $('alert').classList.add('show');
+    $('fix').disabled = !r.fix; $('fix').dataset.from = f; $('fix').dataset.to = r.fix ? money(r.fix) : '';
+    $('fix').textContent = r.fix ? `Correct ${f} to ${money(r.fix)}` : 'Correct the flagged figure';
+    $('approve').disabled = true;
+    say(`<b>1 wrong figure found</b> out of ${seen.size} checked. It needs a person before it goes anywhere.`);
+  } else {
+    $('approve').disabled = false; $('fix').disabled = true;
+    say(`<b>All ${seen.size} figures check out.</b> Ready for approval.`);
+  }
+  score(seen.size, bad);
+  $('check').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'});
+}
+
+function score(checked, bad) {
+  const caught = fixedValue ? 1 : bad;
+  $('score').innerHTML = [
+    [checked, 'figures checked'],
+    [caught, caught === 1 ? 'error caught' : 'errors caught'],
+    [bad, bad === 1 ? 'error left in the brief' : 'errors left in the brief'],
+    [(META.duration_ms / 1000).toFixed(1) + ' s', 'to draft the brief'],
+  ].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+}
+
+$('fix').addEventListener('click', async () => {
+  const from = $('fix').dataset.from, to = $('fix').dataset.to;
+  const swap = v => typeof v === 'string' ? v.split(from).join(to) : Array.isArray(v) ? v.map(swap) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)]));
+  brief = swap(brief); fixedValue = parseMoney(to);
+  renderBrief(); document.querySelectorAll('#brief .item').forEach(el => el.classList.add('in'));
+  $('alert').innerHTML = `<b>Corrected by Marcus Chen, account manager.</b> ${from} is now ${to}, matching the AMS.`;
+  skipping = true; await check(); skipping = false;
+  $('alert').classList.add('show');
+  $('fix').disabled = true; $('approve').disabled = false; $('approve').focus();
+  say('<b>Every figure now matches the file.</b> The account manager can approve it.');
+});
+$('approve').addEventListener('click', () => {
+  $('stamp').classList.add('show'); $('approve').disabled = true;
+  say('<b>Approved and sent to Dana Whitfield.</b> One error was caught and fixed before the producer saw the brief.');
+  $('doc').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+});
+$('run').addEventListener('click', run);
+$('skip').addEventListener('click', () => { skipping = true; });
+$('foot').textContent = `The brief is a recording of one real run of ${META.model} on ${META.recorded}, replayed exactly as the model wrote it, mistake included. The accuracy check is live code.`;
+})();
+</script>
+</body>
+</html>
