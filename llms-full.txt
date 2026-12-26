@@ -4,7 +4,7 @@
 
 Canonical site: https://aayanrehman.com
 Short version: https://aayanrehman.com/llms.txt
-Last updated: 2026-11-27
+Last updated: 2026-12-26
 
 ## Identity
 
@@ -17,6 +17,7 @@ Last updated: 2026-11-27
 - X: https://x.com/aayanrehmanai
 - Substack: https://aayanurrehman.substack.com
 - GitHub: https://github.com/aayanrehman
+- Projects: https://aayanrehman.com/projects/
 - Company: https://www.waterfallgrowth.com
 - Founders page: https://www.waterfallgrowth.com/founders
 - Co-founder: Johnny Lu, https://johnnylu.si

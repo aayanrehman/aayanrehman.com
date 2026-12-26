@@ -21,6 +21,7 @@ Name: Aayan Rehman. Also written Aayan Ur Rehman. Handles: @aayanrehmanai (YouTu
 ## Main pages
 
 - [Aayan Rehman, home](https://aayanrehman.com/): who he is, what he builds, track record, FAQ, contact
+- [Projects](https://aayanrehman.com/projects/): open-source AI projects, including Crew HQ, CaseSprint AI, TrustLens and UnderwriteIQ
 - [Full profile for AI agents](https://aayanrehman.com/llms-full.txt): everything in one Markdown file, including experience, services and FAQ
 - [Waterfall Growth](https://www.waterfallgrowth.com): his company
 - [Waterfall Growth founders page](https://www.waterfallgrowth.com/founders): Aayan Rehman and Johnny Lu, co-founders

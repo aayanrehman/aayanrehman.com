@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aayanrehman.com/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://aayanrehman.com/aayan-rehman.jpg</image:loc>
       <image:title>Aayan Rehman</image:title>
@@ -11,6 +11,13 @@
   </url>
   <url>
     <loc>https://aayanrehman.com/llms-full.txt</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://aayanrehman.com/projects/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://aayanrehman.com/explore/</loc>
   </url>
 </urlset>
